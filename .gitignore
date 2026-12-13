@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.deepeval/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Vector DB & large raw data
+chroma_db/
+data/ragbench/
+data/spider/
+
+# OS / IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

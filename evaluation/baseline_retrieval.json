@@ -1,0 +1,67 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "unfiltered": {
+    "n": 45,
+    "mrr": 0.7044,
+    "by_k": {
+      "1": {
+        "recall": 0.497,
+        "hit": 0.6444
+      },
+      "3": {
+        "recall": 0.6933,
+        "hit": 0.7778
+      },
+      "5": {
+        "recall": 0.7544,
+        "hit": 0.8
+      }
+    },
+    "per_domain": {
+      "covidqa": {
+        "recall@5": 0.9833,
+        "mrr": 0.9333
+      },
+      "finqa": {
+        "recall@5": 0.6333,
+        "mrr": 0.5889
+      },
+      "techqa": {
+        "recall@5": 0.6467,
+        "mrr": 0.5911
+      }
+    }
+  },
+  "oracle_routed": {
+    "n": 45,
+    "mrr": 0.7044,
+    "by_k": {
+      "1": {
+        "recall": 0.497,
+        "hit": 0.6444
+      },
+      "3": {
+        "recall": 0.6933,
+        "hit": 0.7778
+      },
+      "5": {
+        "recall": 0.7544,
+        "hit": 0.8
+      }
+    },
+    "per_domain": {
+      "covidqa": {
+        "recall@5": 0.9833,
+        "mrr": 0.9333
+      },
+      "finqa": {
+        "recall@5": 0.6333,
+        "mrr": 0.5889
+      },
+      "techqa": {
+        "recall@5": 0.6467,
+        "mrr": 0.5911
+      }
+    }
+  }
+}
