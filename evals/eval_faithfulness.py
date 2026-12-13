@@ -2,7 +2,7 @@
 
 import argparse
 from deepeval import evaluate
-from deepeval.evaluate import AsyncConfig
+from deepeval.evaluate import AsyncConfig, CacheConfig
 from deepeval.metrics import FaithfulnessMetric
 from deepeval.test_case import LLMTestCase
 from dotenv import load_dotenv
@@ -62,6 +62,7 @@ def run(
         test_cases=test_cases,
         metrics=metrics,
         async_config=AsyncConfig(run_async=False),
+        cache_config=CacheConfig(use_cache=False, write_cache=False),
         hyperparameters={
             "metric": "faithfulness",
             "collection": retriever.collection_name,

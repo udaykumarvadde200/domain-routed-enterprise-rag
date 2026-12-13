@@ -2,7 +2,7 @@
 
 import argparse
 from deepeval import evaluate
-from deepeval.evaluate import AsyncConfig
+from deepeval.evaluate import AsyncConfig, CacheConfig
 from deepeval.metrics import GEval
 from deepeval.metrics.g_eval import Rubric
 from deepeval.test_case import LLMTestCase, LLMTestCaseParams
@@ -79,6 +79,7 @@ def run(
         test_cases=test_cases,
         metrics=[correctness],
         async_config=AsyncConfig(run_async=False),
+        cache_config=CacheConfig(use_cache=False, write_cache=False),
         hyperparameters={
             "metric": "correctness",
             "collection": retriever.collection_name,
