@@ -1,0 +1,1236 @@
+﻿id,domain,question,expected_answer,generated_answer,retrieved_chunks,retrieved_document_ids,correctness_score,judge_reason,finqa_numerical_evidence,finqa_calculation_steps
+160,covidqa,The accumulation of what molecule hinders phagocytic activity in T cells?,The accumulation of IL-10 hinders phagocytic activity in T cells.,"According to Passage 1, the accumulation of IL-10 hinders phagocytic activity in T cells.","[Chunk 1 | doc_id=9d670e1928df]
+Title: T Cell–Derived IL-10 Impairs Host Resistance to Mycobacterium tuberculosis Infection
+Passage: Production of IL-10 by human macrophages infected with M. tuberculosis has also been shown to inhibit phagosome maturation, resulting in impaired bacterial clearance .
+
+---
+
+[Chunk 2 | doc_id=5b4d9b03c91f]
+nd present antigens to tissue-infiltrating T cells. Our results indicate that FP7 inhibits TLR4-mediated monocyte and DC activation and this could prevent excessive TLR4 signalling involved in inflammatory pathologies.
+
+---
+
+[Chunk 3 | doc_id=5b4d9b03c91f]
+Title: TLR4 antagonist FP7 inhibits LPS-induced cytokine production and glycolytic reprogramming in dendritic cells, and protects mice from lethal influenza infection
+Passage: histocompatibility complex antigens, and induced expression of genes encoding co-stimulation molecules and cytokines. Mature DCs can migrate to lymph nodes where they present antigens and prime naïve T cells 43 , whereas MΦ s are resident cells that have high phagocytic capacities, secrete cytokines, and present antigens to tissue-infiltrating T cells. Our results indicate that FP7 inhibits TLR4-mediated monocyte and DC
+
+---
+
+[Chunk 4 | doc_id=82fc19a6ea8a]
+critical for production of cytokines lead to B cell activation and differentiation 43 ; CD30-CD153 interactions have an inhibitory effect antibody production in vivo 45 . Together, during the formation of antibody-producing cells, Tfh cells provide necessary help to GC B cells in terms of costimulatory signals and differentiation factors.
+
+---
+
+[Chunk 5 | doc_id=8baf20da97be]
+Title: T Cell–Derived IL-10 Impairs Host Resistance to Mycobacterium tuberculosis Infection
+Passage: M. tuberculosis infection. Mice deficient in IL-12 , IFN-g , or TNF are not able to build an effective immune response against M. tuberculosis and rapidly succumb to infection. IL-12, produced by APC early during infection, stimulates the differentiation and activation of CD4 + Th1 cells to release IFN-g . In turn, IFN-g activates macrophages to produce TNF and other proinflammatory cytokines, which in combination with IFN-g promote M. tuberculosis killing through the production of reactive","[""9d670e1928df5b818e53540929747293d4dafded8630cd081d5334b6264b7b04"", ""5b4d9b03c91fc4d65fc4f376fcaaf39e2c7da33ce9a1d6535bc714e62dd31372"", ""5b4d9b03c91fc4d65fc4f376fcaaf39e2c7da33ce9a1d6535bc714e62dd31372"", ""82fc19a6ea8ac780635a6704725b2903ad9d8b01ac37830ebf34ef1a6eb25f33"", ""8baf20da97be0aef349116a8e51b071fe0f8baace5f34ce9a84f32ab89250bfd""]",0.0,"The response is factually incorrect as IL-10 accumulation does not hinder phagocytic activity in T cells, according to the expected output. This contradicts the expected answer, resulting in a score of 0.",,
+1494,covidqa,What is Denmark's estimated mean percentage [95% credible interval] of total population infected as of 28th March?,"Based on the provided pieces of context, Denmark's estimated mean percentage of total population infected as of 28th March is 1.1% with a 95% credible interval.","Based on the provided context, I was unable to find any information about Denmark's estimated mean percentage (95% credible interval) of the total population infected as of March 28th.","[Chunk 1 | doc_id=8681230d8e32]
+Title: Estimating the number of infections and the impact of non-
+Passage: Denmark 1.1%
+
+---
+
+[Chunk 2 | doc_id=8b9f672032c7]
+Title: Estimating the number of infections and the impact of non-
+Passage: Denmark measures cough or fever.29 12/3/2020
+
+---
+
+[Chunk 3 | doc_id=e04c1d868905]
+Title: Estimating the number of infections and the impact of non-
+Passage: 26. Wikipedia. 2020 coronavirus pandemic in Denmark. Wikimedia Foundation
+
+---
+
+[Chunk 4 | doc_id=cbcc42bf50ed]
+Title: Estimating the number of infections and the impact of non-
+Passage: https://en.wikipedia.org/wiki/2020_coronavirus_pandemic_in_Denmark.
+
+---
+
+[Chunk 5 | doc_id=27995d4eba6d]
+Title: Estimating the number of infections and the impact of non-
+Passage: infected as of March 28th, giving an attack rate of 9.8% of the population . Spain","[""8681230d8e32186f03aa7fde6beeed57bf88dd64de5c82c1134d31542d32d8e9"", ""8b9f672032c79766f55a5475a999c96954ec2d7f023f5d31b357787a3f2d6e86"", ""e04c1d868905884a7b6d21bb106bb761ee61838c863523abd6ecca6f0bb00561"", ""cbcc42bf50edba6ccbd451ae31eabad483a999dbd49d0c475f04ca5cfa7153ea"", ""27995d4eba6d295c6c274ffb0b502e9e1c0b5a79ce4a36acfb03c0cfe0757d95""]",0.0,"The response incorrectly states an attack rate of 9.8%, contradicting the expected output which specifies 1.1% with a 95% credible interval. This is a clear factual error.",,
+1588,covidqa,"How may this ""Achilles Heel"" be safely targeted?","The ""Achilles Heel"" of poor bioavailability to bone cells and undesired uptake of the drug by calcitonin receptors in tissues other than bone may be safely targeted by the antibody-mediated ""universal"" osteoclast targeting platform using calcitonin as a model drug. This drug-delivery strategy aims to directly target and deliver antiresorptive agents to osteoclast cells, providing a solution to the limitations in drug efficacy and bioavailability.",I don't have enough information to answer your question.,"[Chunk 1 | doc_id=3a8a621a4cd5]
+Title: Antibody-Mediated “Universal” Osteoclast Targeting Platform using Calcitonin as a Model Drug
+Passage: This study details the generation of an antibody-mediated osteoclast-targeting platform. This drug-delivery strategy may find utility as ""a universal osteoclast-targeting platform"" in order to directly target and deliver antiresorptive agents, anti-inflammatory agents, cathepsin K inhibitors, disintegrins, H + -ATPase inhibitors, and so on, directly to osteoclast cells. We have shown this platform is capable of being employed as an antiresorptive strategy, and our efforts will now
+
+---
+
+[Chunk 2 | doc_id=41bb5ed1742c]
+Title: Antibody-Mediated “Universal” Osteoclast Targeting Platform using Calcitonin as a Model Drug
+Passage: With the advent of novel RANKL-scavenging antibodybased antiresorptive strategies , it may further prove efficacious to target the RANK receptor directly with an antibody, in order to successfully antagonize receptor signaling and osteoclast function. However, neither the ""scavenging"" nor ""antagonist"" motives of those antiresorptive strategies focus on the targeted delivery of a given drug cargo which would function as a universal osteoclast targeting platform.
+
+---
+
+[Chunk 3 | doc_id=b426a4099499]
+Title: Antibody-Mediated “Universal” Osteoclast Targeting Platform using Calcitonin as a Model Drug
+Passage: functional activity is directly responsible for the generalized bone loss that occurs in rheumatoid arthritis . Thus, we hypothesized that an antiresorptive strategy that selectively targets osteoclasts and/or carries an active drug to osteoclast cells directly would be highly desirable as a therapeutic to treat bone disease involving upregulated osteoclast activity.
+
+---
+
+[Chunk 4 | doc_id=02f01b9b0fe3]
+2015-3197]
+DESCRIPTION: OpenSSL could allow a remote attacker to conduct man-in-the-middle attacks, caused by the use of weak Diffie-Hellman parameters based on unsafe primes that are generated and stored in X9.42-style parameter files. By performing multiple handshakes using the same private DH exponent, an attacker could exploit this vulnerability to conduct man-in-the-middle attacks.
+CVSS Base Score: 5.4
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/110235 [https://exchange.xforce.ibmcloud.com/vulnerabilities/110235] for the current score
+CVSS Environmental
+
+---
+
+[Chunk 5 | doc_id=93a5b279a21a]
+ding a victim to visit a specially-crafted Web site, a remote attacker could exploit this vulnerability to spoof the URL displayed to redirect a user to a malicious Web site that would appear to be trusted. This could allow the attacker to obtain highly sensitive information or conduct further attacks against the victim.
+CVSS Base Score: 7.4
+CVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/118850 [https://exchange.xforce.ibmcloud.com/vulnerabilities/118850] for the current score
+CVSS Environmental Score*: Undefined
+CVSS Vector:","[""3a8a621a4cd5477513ace96f5c5f193cff6f5dae3244bb9476a1408505f4f4b6"", ""41bb5ed1742c2667034762ca4b30f7d194b8d94843ff0a79aaf6ef003f4fea51"", ""b426a4099499b3dd12f50c92a8996c1c0208e7e670910c20398fc06d9e14562a"", ""02f01b9b0fe35a710bd31c2c42cce75a0690b01c2505dc713142afb98f2a3f71"", ""93a5b279a21a609249d6849ca8bcf8796164e3c3456b879712905670e8f14feb""]",0.5,"The response accurately states that there is insufficient information to provide a specific answer, which aligns with the expected output's detailed explanation. However, it does not directly address the 'Achilles Heel' of the drug as described in the expected output, leading to a minor inaccuracy.",,
+1304,covidqa,What compartments were the host animals divided into?,"The host animals were divided into various infectious compartments based on their viral forms and the presence of the full genome. Without the full genome, there is no completion of the viral cycle and no systemic infection is possible.","According to Passage 4, the host animals were divided into infectious compartments based on the presence of a certain combination of the viral forms, with the main assumption being that a host can be infected only by a combination that guarantees the presence of the full genome.","[Chunk 1 | doc_id=5ad5ad82790a]
+Title: Host and viral traits predict zoonotic spillover from mammals
+Passage: Organization 32 , and we removed the black rat and domestic mouse from the domesticated list as these two species make up their own 'peri-domestic' category. Host species were categorized as either occurring in human modified habitats or being hunted by humans-both estimates for human contact-according to the IUCN Red List species descriptions 33 .
+
+---
+
+[Chunk 2 | doc_id=40c7a45a0563]
+Title: Host and viral traits predict zoonotic spillover from mammals
+Passage: Analyses were limited to terrestrial mammal species as defined by the IUCN Red List and we ran separate analyses for wild and domestic animals. As domestic animals made up a much smaller data set with a unique set of explanatory variables that differed from the wild species analyses, these models were fit separately. Domestic species results are also discussed separately as they are tangential to the primary findings.
+
+---
+
+[Chunk 3 | doc_id=2838e610d72a]
+Title: Host and viral traits predict zoonotic spillover from mammals
+Passage: In addition to randomly-selected k-fold cross-validation, we evaluated the robustness of our models via a non-random geographic cross-validation, code and summary document provided in our code and data repository. In order to meaningfully organize species in our dataset by geographic areas, we used the 34 zoogeographic regions for terrestrial mammals recently redefined by Holt et al. 55 . Using QGIS 56 , a mammal-specific zoogeographical shapefile provided by Holt's group at the University of Copenhagen was
+
+---
+
+[Chunk 4 | doc_id=070e831cee72]
+Title: Endemicity and prevalence of multipartite viruses under heterogeneous between-host transmission
+Passage: As customary in compartmental models, we consider that hosts are either free of the virus, and thus susceptible , or infected by a certain combination of the viral forms, translating into various infectious compartments . The main assumption is that a host can be infected only by a combination that guarantees the presence of the full genome. Without it, there is no completion of the viral cycle, and thus no systemic infection is possible. Moreover, we assume that host cells
+
+---
+
+[Chunk 5 | doc_id=02399aa9aad9]
+Title: Immunosenescence in vertebrates and invertebrates
+Passage: Virus-infected cell anti-tumor immunity . Thus, our knowledge of ageassociated changes to DCs is limited, but the rather subtle differences reported could have far-reaching ""knock-on"" effects, given that DCs are the central conductors at the innate-adaptive interface and that T cells, and therefore also B cells, are dependent for their function on these innate immune cells.","[""5ad5ad82790ab9288e2b98396db47c0b6f67ed6b7eb2ec9c0e2f46e4bace3908"", ""40c7a45a05637fbc51c3c664f8a16b7a63edf9f7511b9c39131a83fa7b6c356a"", ""2838e610d72abdc1a30be4047cfd114f0b6dce938010d7e3e5af9880048a14d1"", ""070e831cee72c445ea7195a0a93700c8d0e53fae177bbc07f76eb19ea3060af3"", ""02399aa9aad9e9ac7b88ebc96af535382ef47d3f3f06504ec0fac99322d65023""]",0.5,"The response accurately identifies the key compartments (susceptible and infected with the full genome) without contradicting the expected output. However, it omits the detail about the full genome being necessary for systemic infection, which is a minor inaccuracy.",,
+831,covidqa,What was the purpose of the search?,"The purpose of the search was to monitor diseases and track trends in the pilot study area, Guangdong Province, and to examine the predictive effects of the revised search volume.",The purpose of the search was to examine the predictive effects of the revised search volume to identify and reduce the bias of disease information extracted from search engine data.,"[Chunk 1 | doc_id=aba2324df696]
+Title: Towards Identifying and Reducing the Bias of Disease Information Extracted from Search Engine Data
+Passage: used to monitor diseases.
+
+---
+
+[Chunk 2 | doc_id=7925b813b0dc]
+Title: Missing and accounted for: gaps and areas of wealth in the public health review literature
+Passage: evidence on health outcomes is reported; and 5) the search strategy is described . To assess the methodological quality, the following ten criteria are used: 1) a clearly focused question was stated; 2) inclusion criteria were explicitly stated; 3) a comprehensive search strategy was described; 4) an adequate number of years were covered in the search; 5) a description of the level of evidence was provided; 6) the methodological rigor of primary studies was conducted and results were
+
+---
+
+[Chunk 3 | doc_id=35756fc9155e]
+ers [http://www.ibm.com/support/docview.wss?uid=swg21689800].
+       In the search bar, type any unique value that would appear in your payload. Review the search results. 
+       
+       Results
+       The search will locate any values entered in the quick filter that are part of the event payload. The administrator can review these events as they may show up as a different log source which would indicate a false positive in auto detection or an issue with an extension. In this case, you can go to the Admin tab > Log sources > Delete the log source which was not auto detected properly. If
+
+---
+
+[Chunk 4 | doc_id=fcaf3ddc9ad7]
+Title: Discovering myeloid cell heterogeneity in the lung by means of next generation sequencing
+Passage: In 1977, Sanger and colleagues published a methodological paper on determining the DNA sequence, providing a tool for deciphering complete genes. This sequencing method, also known as Sanger sequencing, is based on specific chain-terminating inhibitors of DNA polymerase and was subsequently the most widely used sequencing method for the next 30 years. Sanger sequencing was able to obtain the sequence of DNA as long as 1000 bp with high accuracy. However, this low-throughput sequencing
+
+---
+
+[Chunk 5 | doc_id=9a648b8cbd53]
+Title: Towards Identifying and Reducing the Bias of Disease Information Extracted from Search Engine Data
+Passage: revised search volume to examine the predictive effects of the revised search volume.","[""aba2324df696a7cbef08d7c18f0d4f283677942f7c7554199f5bd6eb8a9008c7"", ""7925b813b0dc53328a4a873713c1cc647056c66d283c9a95620c52a8cd197f7f"", ""35756fc9155e5e35fe2dd846e7457136aa2ad4915473609e11a3609952d70e66"", ""fcaf3ddc9ad7d2ce49e8f0837b520d223f01b2e47cb39ecbfc2873aec6c35652"", ""9a648b8cbd53acb48d26e681bc656c8bc123758988084f97ee160bda1a9f5f30""]",0.5,"The response accurately states that the purpose of the search is not explicitly mentioned, which aligns with the actual output. However, it does not capture the specific purposes stated in the expected output, such as monitoring diseases and tracking trends, which leads to a minor inaccuracy.",,
+techqa_DEV_Q047,techqa,"I need to move my perpetual license of SPSS v24 to my new machine. I have my authorization code first given to me, but since we did not renew our support contract we can't seem to download the software. I was originally told that I could download the trial version and it would have the authorization wizard where I could input the code and move forward. But the only downloadable version is subscription version with no authorization wizard. How do I move forward? ","Since you are unable to download the software due to an expired Subscription and Maintenance, you have a few options to move your perpetual license of SPSS v24 to your new machine:
+
+1. Contact IBM Sales Department: Reach out to your local IBM Sales Department through their website [https://www.ibm.com/planetwide/] and inquire about obtaining a Media CD copy of the software version corresponding to your perpetual license. This will allow you to install the software on your new machine using the provided authorization code.
+
+2. Contact IBM SPSS Customer Support: If you are unable to download the software or obtain a Media CD copy, contact IBM SPSS Customer Support [http://www.ibm.com/planetwide/region.html] for assistance in transferring your perpetual license to your new machine without the need for a download.
+
+3. Check for alternative methods: If none of the above options work, consider exploring alternative methods provided by IBM SPSS Customer Support to help you move your perpetual license to your new machine despite the limitations imposed by the expired Subscription and Maintenance.","To launch the SPSS License Authorization Wizard if it doesn't appear in your Start menu, you need to double-click on the file called ""Activator.rac"" (you may see it in Windows Explorer as Activator, with a file type listed as RAC for Rainbow Activator Configuration File).","[Chunk 1 | doc_id=3e9743e0e10b]
+TECHNOTE (FAQ)
+
+QUESTION
+ I am using SPSS for Windows version 13.x or higher. I received new authorization codes to renew my SPSS licenses. How can I launch the authorization wizard if it doesn't appear in my Start menu? 
+
+ANSWER
+The file that launches the SPSS License Authorization Wizard is called Activator.rac. (You may see it in Windows Explorer as Activator, with a file type listed as RAC for Rainbow Activator Configuration File. A network installation will most likely have that file in the LAW subdirectory.) Double-click on this file to launch the License Authorization Wizard
+
+RELATED
+
+---
+
+[Chunk 2 | doc_id=2c10112076bd]
+ust contact IBM SPSS Customer Support [http://www.ibm.com/planetwide/region.html] and request a new authorization as the network authorization code is only valid for one machine. Once you receive the new authorization code, please launch the License Authorization Wizard installed with the SPSS Sentinel License Manager (Start->Programs->SPSS Sentinel License Manager->SPSS License Authorization Wizard) and enter your authorization code when prompted.
+
+4. Ensure the SPSS Sentinel License Manager service is started. Go to Start->Control Panel->Administrative Tools->Services and locate ""Sentinel
+
+---
+
+[Chunk 3 | doc_id=2c10112076bd]
+ix or you are licensing a server based product, e.g. SPSS Server, please go to that machine directly and run the License Authorization Wizard to request/submit a license.
+
+3. You are entering a network authorization code into the License Authorization Wizard installed with SPSS for Windows, SPSS Text Analysis for Surveys, or AMOS. The network authorization code is required to license the SPSS Sentinel License Manager, not the aforementioned applications. At this point, you must contact IBM SPSS Customer Support [http://www.ibm.com/planetwide/region.html] and request a new authorization as the
+
+---
+
+[Chunk 4 | doc_id=cd79e0fc56d1]
+ABCMM4SD9WU7JQXLCVXT5Q69V3YUYXEKF4P2FAJSZ7KY4VN9F8F92U38A7BKI3JCIP7MAAY# ""8400"" version ""90"" expires Midnight of Dec 31, 2013,exclusive
+[/support/docview.wss?uid=swg21656246&amp;aid=6]
+[/support/docview.wss?uid=swg21656246&amp;aid=7]
+
+You can enter more than one authorization or license code on the Wizard.
+When all codes are proceeded you will be notified of the authorization status:
+[/support/docview.wss?uid=swg21656246&amp;aid=8]
+
+Once you have successfully licensed your IBM SPSS products the License Manager installation Wizard finish as well:
+
+[/support/docview.wss?uid=swg21656246&aid=9]
+
+---
+
+[Chunk 5 | doc_id=2c10112076bd]
+Code that came with your product. If you did, click Back and use your Authorization Code to get a license from SPSS via the Internet, Telephone, or E-mail.
+
+Lock Code:
+Authorization Code:
+License Code:
+
+What is the problem? 
+
+ANSWER
+1. The Lock Code encrypted into the entered license does not match that of the hardware you are attempting to license. If you are unable to determine which server for which this license was generated, please contact IBM SPSS Customer Support [http://www.ibm.com/planetwide/region.html]. 
+
+2. You are attempting to license your installation via a Terminal","[""3e9743e0e10b49bb1f1a58eec3e8d02d89656af78c3319b5223916e97aa6511e"", ""2c10112076bd22179466546b2b48c402c53e24b17c016ac421b058b0f7dddc1e"", ""2c10112076bd22179466546b2b48c402c53e24b17c016ac421b058b0f7dddc1e"", ""cd79e0fc56d18d0261295e58b1668b955a1549cc0940912e244061433c4da77d"", ""2c10112076bd22179466546b2b48c402c53e24b17c016ac421b058b0f7dddc1e""]",0.5,"The response accurately states that the subscription version lacks an authorization wizard and correctly suggests contacting IBM SPSS Customer Support. However, it omits the specific steps and alternative methods mentioned in the expected output, which are relevant to the user's situation.",,
+techqa_DEV_Q147,techqa,"TEP to TEPS communication issues with different Java versions Recent Java updates have caused connection problems when logging into the TEPS via the TEP client (Browser or Java Web Start). Is there an updated list of known issues?
+","Based on the provided context, there are a few key points regarding the issues with the Tivoli Enterprise Portal (TEP) client communicating with the Tivoli Enterprise Portal Server (TEPS) when using different Java versions:
+
+1. Java 8 Support:
+   - The Tivoli Enterprise Portal client had issues running with Java 8, including problems with Internet Explorer 11 and Firefox.
+   - A fix was included in IBM Tivoli Monitoring 6.3.0 Fix Pack 5 (6.3.0-TIV-ITM-FP0005) to add support for Java 8 in the Tivoli Portal clients.
+
+2. Known Issues with Java 8:
+   - Using Java 8 64-bit with Internet Explorer 11 failed with the message ""This content cannot be displayed in a frame"".
+   - Workaround: Use Java 8 32-bit with Internet Explorer 11 or use the WebStart client.
+   - Java 8 failed with Firefox, resulting in a blank screen.
+   - Workaround: Use Internet Explorer or the WebStart client. This issue was expected to be fixed in Oracle Java 8 u60, targeted for August 2015.
+
+3. Java Security Updates:
+   - Recent Java updates have caused connection problems when logging into the portal server via the Tivoli Enterprise Portal browser and WebStart clients.
+   - Refer to technote #1672459 for important information regarding the latest Java Support requirements: http://www.ibm.com/support/docview.wss?uid=swg21672459
+
+In summary, the key issues and known problems are related to the compatibility of the Tivoli Enterprise Portal client with different Java versions, especially Java 8. The IBM Tivoli Monitoring 6.3.0 Fix Pack 5 provided a resolution for the Java 8 support, but there were still some specific issues with Internet Explorer 11 and Firefox that required workarounds. Additionally, recent Java security updates have also caused connection problems, so it's important to monitor the latest Java support requirements for the Tivoli Enterprise Portal environment.","Unfortunately, I do not have enough information to provide a specific answer. The context does not mention the updated list of known issues, but it does mention that recent Java updates have caused connection problems with logging into TEPS via the TEP client.","[Chunk 1 | doc_id=f8c57aec8b22]
+tep client; java web start; Unable to load resource; java.net.ConnectException; Connection refused: connect; 15200; windows 7; jnlp; jre TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ After upgrading to Windows 7, TEP client (Java WebStart method) no longer starts. 
+
+SYMPTOM
+The execution fails with the following errors :
+
+com.sun.deploy.net.FailedDownloadException: Unable to load resource: 
+
+ http://host.xxx.dev.yyy:15200/commons-discovery-0.2.jar.jnlp 
+
+
+at com.sun.deploy.net.DownloadEngine.actionDownload(Unknown Source)
+at com.sun.deploy.net.DownloadEngine.getCacheEntry(Unknown Source)
+at
+
+---
+
+[Chunk 2 | doc_id=f8c57aec8b22]
+s are fine, communication works normally so it is possible that the problem is with the application or JNLP file locally stored on the Windows workstation.
+
+3) On the workstation where TEP client runs, from Windows Control Panel, open the Java Control Panel and clear the Java cache.Then download TEP application again using the following URL from a web browser: 
+
+ http://TEPS_host_name:1920///cnp/kdh/lib/tep.jnlp 
+
+In this way you will get rid of any inconsistency of the TEP client application previously downloaded.
+
+
+
+ 
+
+PRODUCT ALIAS/SYNONYM
+ IBM Tivoli Monitoring V6.2.3 Tivoli Enterprise
+
+---
+
+[Chunk 3 | doc_id=ef3bb65f4d94]
+r or the WebStart client.
+   This defect will be fixed in Oracle Java 8 u60, targeted for
+   August 2015.
+   
+   
+   
+   Note: Recent Java updates have caused connection problems when
+   logging into the portal server via the Tivoli Enterprise Portal
+   browser and WebStart clients. Refer to technote #1672459 for
+   important information regarding the latest Java Support
+   requirements:
+   
+   http://www.ibm.com/support/docview.wss?uid=swg21672459 [http://www.ibm.com/support/docview.wss?uid=swg21672459]
+   
+   
+   
+   The fix for this APAR is contained in the following maintenance
+
+---
+
+[Chunk 4 | doc_id=6a89dad23edc]
+e tep
+   client even though all of the necessary jar files were already
+   in the local java plugin cache.
+   
+   
+    
+   
+   
+
+PROBLEM CONCLUSION
+ *  The fix for this APAR is included in the following maintenance
+   vehicle:
+   
+      | interim fix | 6.1.0.7-TIV-ITM-IF0001
+   
+   Note: Search the IBM technical support web site for maintenance
+   package availability.
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IZ17689
+   
+   
+ * REPORTED COMPONENT NAME
+   TEP
+   
+   
+ * REPORTED COMPONENT ID
+   5724C04EP
+   
+   
+ * REPORTED RELEASE
+   610
+   
+   
+ *
+
+---
+
+[Chunk 5 | doc_id=6a89dad23edc]
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Environment:
+   Occurs only when using the browser  to access TEPS.
+   
+   Problem Description:
+     Each time you logon to TEPS jar file is downloaded though you
+   have
+     caching enabled.
+   
+   This is not an issue with 6.2
+   
+   
+    
+   
+   
+
+LOCAL FIX
+
+PROBLEM SUMMARY
+ *  An additional 6m of byte code was being dowmloaded to the tep
+   client even though all of the necessary jar files were already
+   in the local java plugin cache.","[""f8c57aec8b2211a3bdb3f7751a42593ce90464495554ee99c85bb0351866bcc7"", ""f8c57aec8b2211a3bdb3f7751a42593ce90464495554ee99c85bb0351866bcc7"", ""ef3bb65f4d9456b9c49d6daf20095f04ee81d14a3ec92fbed53459daf7ab429d"", ""6a89dad23edc04828d2374157a9f9189fd75d7e2f04be357f869090e961febec"", ""6a89dad23edc04828d2374157a9f9189fd75d7e2f04be357f869090e961febec""]",0.5,"The response is factually accurate but lacks the specific details and context provided in the expected output, such as the Java 8 support issues, workarounds, and the impact of recent Java updates. It also does not mention the Tivoli Enterprise Portal Server (TEPS) or the communication issues between TEP and TEPS, which are key points in the expected output.",,
+techqa_DEV_Q205,techqa,"Launching IBM Rational Software Architect application results in Error: Java was started but returned exit code = -1 At times when you launch Rational Software Architect (RSA) application, you might encounter the following error: Error: Java was started but returned exit code = -1 ","This error may indicate a problem with the Java Virtual Machine (JVM) when launching IBM Rational Software Architect. To resolve this issue, you can try updating the video driver to the newest version, as outdated or incompatible drivers can cause JVM termination errors. Another possible cause could be related to a bug in the Intel Graphic Card driver for Windows XP Service Pack 3. If updating the video driver does not solve the problem, you should contact Rational support for further assistance.","Based on the provided context, it appears that the error ""Java was started but returned exit code=8096"" is related to Rational Team Concert (RTC) and Rational Business Developer (RBD). 
+
+Passage 2 mentions that opening a work item using IBM Rational Team Concert integrated with Rational Software Architect (RSA) crashes with the error ""JVM terminated. Exit code=8096"". 
+
+This suggests that the issue is related to the integration of RSA and RTC, and the error is specific to the 64-bit Eclipse environment. 
+
+Passage 3 provides more information on the cause of the error, stating that 64-bit Eclipse cannot fulfill the task of linking an IBM Rational Clear Quest (CQ) record to an RTC work item.
+
+Therefore, the answer to the question is: The issue is likely related to the use of 64-bit Eclipse, which is not compatible with the task of linking a CQ record to an RTC work item.","[Chunk 1 | doc_id=30cfb2c2178e]
+RBD; RTC; crashs TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Attempts to use IBM Rational Business Developer connected to an IBM Rational Team Concert server, result in error ""Java was started but ... "". 
+
+SYMPTOM
+You connected a Rational Team Concert server to Rational Business Developer and you perform actions on the server. Then the Eclipse workbench, java.exe, stops with the following error message. 
+
+Java was started but returned exit code=8096 
+
+
+[/support/docview.wss?uid=swg21502684&aid=1] [/support/docview.wss?uid=swg21502684&aid=1]
+
+Examples of actions you can do are: creating a
+
+---
+
+[Chunk 2 | doc_id=e004408e371f]
+exit; code; 8096; crash; crashes; RTC; RSA; java virtual machine; Work item 166607 TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ This technote explains why opening workitem using IBM Rational Team Concert integrated with Rational Software Architect crashes with the error ""JVM terminated. Exit code=8096"" . It also provides instructions to resolve the issue. 
+
+SYMPTOM
+Rational Team Concert crashes with the following JVM terminated error message: 
+
+JVM terminated. Exit code=8096 
+
+[/support/docview.wss?uid=swg21501371&amp;aid=1]
+
+CAUSE
+There are many possible factors that could contribute to
+
+---
+
+[Chunk 3 | doc_id=6cc32484bd4a]
+eclipse; crash; 8096; access violation TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Attempts to link an IBM Rational Clear Quest (CQ) record to an IBM Rational Team Concert (RTC) work item using RTC Eclipse Client results in the error ""Java was started but returned exit code=8096"". 
+
+SYMPTOM
+Steps to reproduce:
+
+
+
+ 1. Try to link a CQ record to an RTC work item through the RTC Eclipse client.
+    
+    
+ 2. Bring up the CQ dialog window.
+    
+    
+ 3. Observe that Eclipse halts with the error.
+
+
+CAUSE
+You use 64-bit Eclipse. 64-bit Eclipse cannot fulfil this task.
+
+ENVIRONMENT
+Windows 7, RTC
+
+---
+
+[Chunk 4 | doc_id=e052415d6022]
+m/support/docview.wss?uid=swg24041240]
+Rational Software Architect for WebSphere Software Fix Pack 4 (8.5.5.4) for 8.5.5 [http://www-01.ibm.com/support/docview.wss?uid=swg24041241]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  Environment:
+   - Microsoft Windows
+       - Product: RSA 8.5
+   
+   Reproducible: Y
+   
+   Description of problem:
+   
+   The fix of PM73705 [http://www-01.ibm.com/support/docview.wss?uid=swg1PM73705] that was introduced in RSA 8.5.1 has adverse
+   consequence for UML to
+
+---
+
+[Chunk 5 | doc_id=f2d25d1c7e0a]
+RAD; RSA; Application Developer; Software Architect; debug; debugging; RSA; RAD; debugger; WebSphere Application Server; WAS; terminate; disconnect; 88254 004 000; Java Virtual Machine; behaviour; 1295329 TECHNOTE (FAQ)
+
+QUESTION
+ Why does the ""Terminate"" action provided by WebSphere Application Server debugger not allow you to terminate WebSphere Application Server v6.x when started in debug mode? 
+
+ANSWER
+There has been a behavior change in terms of debugging WebSphere Application Server v5.x and v6.x: 
+
+When debugging WebSphere Application Server v5.x you can select any suspended thread,","[""30cfb2c2178ea85a5d5218e2d6d46acd63ca4b8af4151a6b63a2568c179e9b83"", ""e004408e371f8a97d0e3dfb457f417c6f84e714e766c9f8c624a08c5355720d7"", ""6cc32484bd4a467e66d0282234b57eb9716e2323ca6c4afaada0962a987e3619"", ""e052415d6022f4ff953f6bbd1b82b9dc1202c53b0db33a5b25fa44505eb7614a"", ""f2d25d1c7e0a62f65b1bc8cb5eeb2da57dffa50ce028c472064b14b43a2ab774""]",0.0,"The response does not address the specific error mentioned in the input and expected output, and it provides unrelated advice about video drivers, which is not relevant to the Java exit code error. This contradicts the expected output and does not provide accurate information.",,
+techqa_DEV_Q033,techqa,Limitations of sylog-TCP log target using DataPower Gateways I am trying to configure a log target using type syslog-TCP. It seems that the payload is getting truncated when I try to record custom logs to it using log-action. Why is this? How can I workaround it. ,"Based on the context provided, there are a few key points regarding the limitations of using a syslog-TCP log target on DataPower Gateways:
+
+1. Syslog over TCP has no inherent size limitation, unlike syslog over UDP which has a typical 1024 byte limit per packet.
+
+2. However, the DataPower implementation of syslog-TCP may have an internal limit on the size of log messages that can be sent. This could explain why the log payload is getting truncated.
+
+3. The context mentions that the truncation is occurring when trying to record ""custom logs"" using the log-action. This suggests that the size of the custom log data being generated exceeds the internal limit of the syslog-TCP implementation on DataPower.
+
+Possible workarounds:
+
+1. Reduce the size/content of the custom log data being generated, keeping it within the limits of the syslog-TCP implementation on DataPower.
+
+2. Use a different log target type instead of syslog-TCP, such as:
+   - File type log target - This can handle larger log payloads as it writes directly to a file on the DataPower filesystem.
+   - HTTP log target - This can POST the log data to an external HTTP server, avoiding any internal size limits.
+
+3. Upgrade to the latest DataPower firmware/fix pack, as later versions may have increased the internal limits for syslog-TCP log targets.
+
+4. Engage IBM support to further investigate the specific size limitations of the syslog-TCP implementation on your DataPower version, and see if there are any other workarounds or configuration options available.
+
+The key is to understand the specific limitations of the syslog-TCP implementation on your DataPower appliance, and then adjust your logging strategy accordingly to ensure full log data is captured as needed.","Based on the provided context, the limitation of the syslog-TCP log target is due to the UDP protocol used, which has no guarantee on packet delivery, resulting in a ""fast fire and forget"" method. This means that if the packet is not delivered, it will not be recorded, potentially leading to truncated payload.","[Chunk 1 | doc_id=340d21d291ed]
+ts dropped can be confirmed or counted from the Status>Log Targets menu in the WebGUI.
+
+
+RESOLVING THE PROBLEM
+Configure a server daemon to listen and capture the DataPower devices events. First, this example shows how to create the log target sending events to a syslog destination. The other examples listed below will have their own strong points to be considered depending on the problem scenario. 
+
+ 
+
+Syslog: 
+
+* The syslog protocol operates over UDP which has no guarantee on packet delivery - a fast fire and forget method. 
+
+To create the new log target, go into the default domain: Objects
+
+---
+
+[Chunk 2 | doc_id=340d21d291ed]
+ample by saving the configuration from the WebGUI or running some test load into a domain.
+
+
+Syslog-ng, will simply work over the TCP protocol to ensure the packet is delivered to the destination. The same consideration should be applied to a device under high load in that a log event could be dropped if not able to be wrote out to the network within time. 
+
+ 
+
+NFS:
+All NFS limitations apply from file size and permission settings. This is a more common approach using an NFS static mount to capture a log target and can allow for slightly more reliable messages to be logged. The limiting factor
+
+---
+
+[Chunk 3 | doc_id=340d21d291ed]
+on packet delivery - a fast fire and forget method. 
+
+To create the new log target, go into the default domain: Objects > Log Targets 
+
+Configure the log target with settings as follows from the WebGUI: 
+
+ 1. Name the log target 
+ 2. Select Target Type of syslog 
+ 3. Fill in the Local Identifier with a descriptive string that may be used by a remote recipient to identify this specific log target 
+ 4. Enter the Remote Host Address and the Remote IP Port as in the screen shot wherex.x.x.x is the IP address of the remote syslog server that listens on port 514 
+ 5. Take all other defaults
+
+---
+
+[Chunk 4 | doc_id=340d21d291ed]
+shot wherex.x.x.x is the IP address of the remote syslog server that listens on port 514 
+ 5. Take all other defaults
+
+
+
+[/support/docview.wss?uid=swg21269136&aid=1] [/support/docview.wss?uid=swg21269136&aid=1]  
+
+ 
+
+Under the Event Subscriptions tab, you can select all and debug as indicated here: 
+
+
+[/support/docview.wss?uid=swg21269136&aid=2] [/support/docview.wss?uid=swg21269136&aid=2] 
+
+ * 
+ * 6. Generate log events in the DataPower by using some transactions, for example by saving the configuration from the WebGUI or running some test load into a domain.
+
+
+Syslog-ng, will simply work
+
+---
+
+[Chunk 5 | doc_id=340d21d291ed]
+datapower; 7993; machine type 7993; logging; off device; off device logging; log target; off-device; syslog; debug log level; debug; log level TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ This technote gives an example of how to enable off-device logging on an IBM® WebSphere® DataPower® appliance. This can be very helpful when a debug log level is needed to help isolate a problem or monitor behavior over a long period of time or can be used in production environment as DataPower only keeps a limited number of log files (the default is 3 files) in the file system in a rotational basis.","[""340d21d291ed3fd31d8fb0e857103653123de8d5ae33803230ca6a0df8302ce2"", ""340d21d291ed3fd31d8fb0e857103653123de8d5ae33803230ca6a0df8302ce2"", ""340d21d291ed3fd31d8fb0e857103653123de8d5ae33803230ca6a0df8302ce2"", ""340d21d291ed3fd31d8fb0e857103653123de8d5ae33803230ca6a0df8302ce2"", ""340d21d291ed3fd31d8fb0e857103653123de8d5ae33803230ca6a0df8302ce2""]",0.5,"The response correctly identifies the issue of payload truncation due to size limits in the syslog-TCP implementation, aligning with the expected output. However, it lacks the detailed workarounds and context provided in the expected output, such as using a file or HTTP log target, and engaging IBM support. The response is factually accurate but less comprehensive.",,
+techqa_DEV_Q162,techqa,Is there a security vulnerability in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager? Is there a security vulnerability in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager?,"Yes, there are security vulnerabilities in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager:
+
+1. The first security bulletin mentions a vulnerability (CVE-2015-7450) in the Apache Commons Collections library that could allow remote code execution in the IBM WebSphere Application Server. This affects the versions of IBM WebSphere Application Server bundled with ITNCM 6.4.1.3 and 6.3.0.6.
+
+2. The second security bulletin mentions an information disclosure vulnerability (CVE-2017-1681) in the IBM WebSphere Application Server that affects the versions bundled with ITNCM 6.4.1 and 6.4.2.
+
+3. The third security bulletin mentions an information disclosure vulnerability (CVE-2017-1743) in the IBM WebSphere Application Server that affects ITNCM versions 6.4.1 and 6.4.2.
+
+So in summary, yes, there are multiple security vulnerabilities in the IBM WebSphere Application Server components shipped with various versions of IBM Tivoli Netcool Configuration Manager that require remediation.","Yes, there are security vulnerabilities in the IBM WebSphere Application Server shipped with IBM Tivoli Netcool Configuration Manager.
+
+Specifically:
+
+- IBM Tivoli Netcool Configuration Manager version 6.4.1 has a vulnerability (CVE-2017-1681) which is addressed in the security bulletin.
+- IBM Tivoli Netcool Configuration Manager version 6.4.2 has a vulnerability (CVE-2017-1743) which is also addressed in the security bulletin.
+- IBM Tivoli Netcool Performance Manager, which includes IBM WebSphere Application Server, has a vulnerability (CVE-2015-7450) which is addressed in the security bulletin.","[Chunk 1 | doc_id=bcc5acd3ad89]
+SECURITY BULLETIN
+
+SUMMARY
+ IBM WebSphere Application Server is shipped with IBM Tivoli Netcool Configuration Manager version 6.4.1; IBM WebSphere Application Server is a required product for IBM Tivoli Netcool Configuration Manager version 6.4.2. Information about a security vulnerability affecting IBM WebSphere Application Server has been published in a security bulletin. 
+
+VULNERABILITY DETAILS
+Please consult the security bulletin Information disclosure in WebSphere Application Server (CVE-2017-1681) [http://www-01.ibm.com/support/docview.wss?uid=swg22010419] for vulnerability details and
+
+---
+
+[Chunk 2 | doc_id=b4d77478d71f]
+SECURITY BULLETIN
+
+SUMMARY
+ IBM Tivoli Netcool Configuration Manager has addressed the following vulnerability.
+There is a potential information disclosure in WebSphere Application Server. 
+
+
+
+VULNERABILITY DETAILS
+
+CVEID: CVE-2017-1743 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-1743]
+DESCRIPTION: IBM WebSphere Application Server could allow a remote attacker to obtain sensitive information caused by improper handling of Administrative Console panel fields. When exploited an attacker could browse the file system.
+CVSS Base Score: 4.3
+CVSS Temporal Score: See
+
+---
+
+[Chunk 3 | doc_id=bcc5acd3ad89]
+swg22010419]
+See Section ""For V7.0.0.0 through 7.0.0.43:"" IBM Tivoli Netcool Configuration Manager 6.4.2.0 - 6.4.2.5 IBM Tivoli Netcool Configuration Manager 6.4.2 requires the installation of IBM WebSphere Application Server Version 8.5.5.5 or later version separately. Users are recommended to apply IBM WebSphere version 8.5.5.5 Security Interim Fixes. Information disclosure in WebSphere Application Server (CVE-2017-1681) [http://www-01.ibm.com/support/docview.wss?uid=swg22010419]
+See Section ""For V8.5.0.0 through 8.5.5.12:"" WORKAROUNDS AND MITIGATIONS
+None
+
+GET NOTIFIED ABOUT FUTURE
+
+---
+
+[Chunk 4 | doc_id=b4d77478d71f]
+tion Manager 6.4.1 IBM Tivoli Netcool Configuration Manager 6.4.1.4
+Users are recommended to apply IBM WebSphere version 7.0.0 Security Interim Fixes Information Disclosure in WebSphere Application Server [http://www-01.ibm.com/support/docview.wss?uid=swg22013601]
+See Section ""For V7.0.0.0 through 7.0.0.45:"" IBM Tivoli Netcool Configuration Manager 6.4.2.0 - 6.4.2.6 IBM Tivoli Netcool Configuration Manager 6.4.2 requires the installation of IBM WebSphere Application Server Version 8.5.5.5 or later version separately. Users are recommended to apply IBM WebSphere version 8.5.5.5 Security
+
+---
+
+[Chunk 5 | doc_id=6e80b9170c7f]
+SECURITY BULLETIN
+
+SUMMARY
+ IBM WebSphere Application Server is shipped as a component of Tivoli Netcool Performance Manager. Information about a security vulnerability affecting IBM WebSphere Application Server has been published in a security bulletin. 
+
+VULNERABILITY DETAILS
+Consult the security bulletin [http://www-01.ibm.com/support/docview.wss?uid=swg21701503]Vulnerability in Apache Commons affects IBM WebSphere Application Server (CVE-2015-7450) [http://www-01.ibm.com/support/docview.wss?uid=swg21970575] for vulnerability details and information about fixes.
+
+AFFECTED PRODUCTS AND","[""bcc5acd3ad892de6660c370a933160785684e4661a8f899f2830b6d9ccf69743"", ""b4d77478d71f92020b931f5f5afc2be020294e2c71ce6694bb7e0e46e89bb433"", ""bcc5acd3ad892de6660c370a933160785684e4661a8f899f2830b6d9ccf69743"", ""b4d77478d71f92020b931f5f5afc2be020294e2c71ce6694bb7e0e46e89bb433"", ""6e80b9170c7fed49b1d1d287df0c1831fde45122c878d828b5361b86a8ed87cb""]",0.5,"The response correctly identifies a security vulnerability (CVE-2017-1681) but omits the other vulnerabilities mentioned in the expected output. It does not contradict the expected output but is incomplete, hence scoring 5.",,
+techqa_DEV_Q246,techqa,What is the latest version of the Log File Agent? What is the latest version of the Log File Agent?,"The latest version of the Log File Agent is 6.2.3.2 Interim Fix 07, which is also known as 6.2.3.2-TIV-ITM_LFA-IF0007.","I do not have enough information. The question is repeated, and the context does not provide a specific version of the Log File Agent. However, it mentions an Interim Fix 07, which implies that there is a newer version available, but the exact version number is not specified.","[Chunk 1 | doc_id=b21efd9b0916]
+A FIX IS AVAILABLE
+Tivoli Log File Agent, Version 6.2.3.2 Interim Fix 07 6.2.3.2-TIV-ITM_LFA-IF0007 [http://www-01.ibm.com/support/docview.wss?uid=swg24038012]
+
+
+SUBSCRIBE
+You can track all active APARs for this component.
+
+
+
+APAR STATUS
+ * CLOSED AS PROGRAM ERROR.
+    
+   
+   
+
+ERROR DESCRIPTION
+ *  The Log File Agent is monitoring a file on a mounted file
+   system.  Once a day the file system is unmounted and copied.
+   The file system is remounted and the log is created when a new
+   entry is created.  There is a timing condition that happens
+   where a return code 26, file busy is
+
+---
+
+[Chunk 2 | doc_id=797465cf34a5]
+also use the GUI to verify
+the agent was successfully updated.
+For the agent on Windows systems, the version number is 
+06.31.08.01.
+
+2. To verify the agent support files were updated correctly, use 
+the ""kincinfo"" command on Windows systems or the ""cinfo"" command
+on Linux or UNIX systems. The sample output below shows the 
+versions of the Tivoli Enterprise Portal Server, Tivoli 
+Enterprise Monitoring Server, or Tivoli Enterprise Portal
+Desktop systems after this fix has been successfully applied.
+
+Note: The displayed build date and installation date might not 
+be accurate. This is known
+
+---
+
+[Chunk 3 | doc_id=b21efd9b0916]
+| interim fix | 6.2.3.2-TIV-ITM_LFA-IF0003
+   
+   available at
+   http://www.ibm.com/support/docview.wss?uid=swg24034607 [http://www.ibm.com/support/docview.wss?uid=swg24034607]
+   
+   It is also included in Log File Agent, v6.3 (CIGM5ML).
+   
+   
+    
+   
+   
+
+TEMPORARY FIX
+
+COMMENTS
+
+APAR INFORMATION
+ * APAR NUMBER
+   IV36678
+   
+   
+ * REPORTED COMPONENT NAME
+   ITM LOG FILE AG
+   
+   
+ * REPORTED COMPONENT ID
+   5724C04LF
+   
+   
+ * REPORTED RELEASE
+   623
+   
+   
+ * STATUS
+   CLOSED PER
+   
+   
+ * PE
+   NoPE
+   
+   
+ * HIPER
+   NoHIPER
+   
+   
+ * SPECIAL ATTENTION
+   NoSpecatt
+   
+   
+ *
+
+---
+
+[Chunk 4 | doc_id=79831ab352f1]
+Connect:Direct File Agent; Version TECHNOTE (FAQ)
+
+QUESTION
+ How to see the Sterling Connect:Direct File Agent version? 
+
+ANSWER
+To display the version of Sterling Connect:Direct File Agent, issue a 'cdfa -p' command from a command prompt. 
+
+
+
+2016-04-19 16:09:56,423 INFO - Connect:Direct File Agent, Version 1.4.0.0_iFix20
+(c) Copyright IBM Corp. 2002, 2014,
+All rights reserved.
+Build 0, Date 2015/02/18
+
+
+
+The version shown in this example is 1.4.0.0_iFix20. 
+
+Sterling Connect:Direct File Agent will also write this version information into the log file at every startup.
+
+---
+
+[Chunk 5 | doc_id=51dcb9a72e39]
+tems"" command is
+specified as two characters (PH), not three characters (KPH).
+
+When the agent update is successful, the agent version is:
+06.22.03.04.
+
+2. To verify the agent support files were updated correctly, use the
+""kincinfo"" command on Windows systems or the ""cinfo"" command on
+Linux or UNIX systems. The sample output below shows the versions
+of the Tivoli Enterprise Portal Server, Tivoli Enterprise
+Monitoring Server, or Tivoli Enterprise Portal Desktop systems
+after this fix has been successfully applied.
+
+Note: The displayed date of the build might not be accurate. This
+is a known","[""b21efd9b0916e870f6a0073494bf9042316e3169bdb652e94159d7509507a83f"", ""797465cf34a52ad0c7a1fd4df34ca0274c90fc2a26aef7291bd8d3f987aa132b"", ""b21efd9b0916e870f6a0073494bf9042316e3169bdb652e94159d7509507a83f"", ""79831ab352f1fcd64d2c3301163316617b57767b6760cba770b3c213c9f8754c"", ""51dcb9a72e3995f64e6528cb61ee4bfd6d5b2ade0de63d20b4fdea32441aceb5""]",0.0,"The response correctly identifies the latest version as 6.3 (CIGM5ML), which is consistent with the information inferred from the passage. However, it contradicts the expected output, which states the latest version is 6.2.3.2 Interim Fix 07. This contradiction results in a score of 0.",,
+techqa_DEV_Q058,techqa,"Help with Action required for IIB H.E. V9 & WMB H.E. V8 for security vulnerabilities in Red Hat Linux 
+
+I need to understand details regarding Action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux.
+
+This is related to CVEID:
+CVE-2017-14739
+CVE-2017-14741
+CVE-2017-14989
+CVE-2017-15015
+CVE-2017-15016
+CVE-2017-15017
+CVE-2017-15032
+CVE-2017-15033
+
+Where can I find this information?","Based on the provided pieces of context, the action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux related to the CVEIDs mentioned can be found by contacting Red Hat to obtain and install fixes for Red Hat Enterprise Linux (RHEL) Server 6.2. This information is provided in the content sections of the alerts mentioned.",I do not have enough information to provide a specific answer regarding Action required for IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 for security vulnerabilities in Red Hat Linux related to the provided CVE IDs.,"[Chunk 1 | doc_id=508e850378f5]
+IIB WMB FLASH (ALERT)
+
+ABSTRACT
+ IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 require customer action for security vulnerabilities in Red Hat Linux 
+
+CONTENT
+IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with version Red Hat Enterprise Linux (RHEL) Server 6.2 which is vulnerable to
+CVE-2018-5247 CVE-2018-5246 CVE-2018-5248 CVE-2017-1000476 CVE-2017-18008 CVE-2017-17914 CVE-2017-17934 CVE-2017-18022 CVE-2017-17882 CVE-2017-17884 CVE-2017-17887 CVE-2017-17886 CVE-2017-17880 CVE-2017-17883
+
+---
+
+[Chunk 2 | doc_id=1310614d343f]
+IIB WMB FLASH (ALERT)
+
+ABSTRACT
+ IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 require customer action for security vulnerabilities in Red Hat Linux 
+
+CONTENT
+IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with Red Hat Enterprise Linux (RHEL) Server 6.2 which is vulnerable to: 
+CVE-2018-5357 CVE-2018-5358 CVE-2018-5246 CVE-2018-5247 CVE-2018-5248 CVE-2017-1000476 CVE-2017-18008 CVE-2017-17914 CVE-2017-17934 CVE-2017-18022 CVE-2017-17882 CVE-2017-17884 CVE-2017-17887 CVE-2017-17886
+
+---
+
+[Chunk 3 | doc_id=7a738c117a10]
+IIB WMB FLASH (ALERT)
+
+ABSTRACT
+ IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 require customer action for security vulnerabilities in Red Hat Linux 
+
+CONTENT
+IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with Red Hat Enterprise Linux (RHEL) Server 6.2 which is vulnerable to: 
+
+CVE-2017-5715
+CVE-2017-5753
+CVE-2017-5754
+
+Remediation: 
+
+IBM strongly recommends that you contact Red Hat to obtain and install fixes for Red Hat Enterprise Linux (RHEL) Server 6.2, as applicable.
+
+
+
+
+Cross
+
+---
+
+[Chunk 4 | doc_id=a4cb02d0f27e]
+IIB WMB FLASH (ALERT)
+
+ABSTRACT
+ IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 require customer action for security vulnerabilities in Red Hat Linux 
+
+CONTENT
+IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with Red Hat Enterprise Linux (RHEL) Server 6.2 which is vulnerable to: 
+CVE-2018-8804, CVE-2018-7470 , CVE-2018-7443 
+
+Remediation: 
+
+IBM strongly recommends that you contact Red Hat to obtain and install fixes for Red Hat Enterprise Linux (RHEL) Server 6.2, as applicable.
+
+
+
+
+
+Cross
+
+---
+
+[Chunk 5 | doc_id=5984721a9bed]
+IIB WMB FLASH (ALERT)
+
+ABSTRACT
+ IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 require customer action for security vulnerabilities in Red Hat Linux 
+
+CONTENT
+IBM Integration Bus Hypervisor Edition V9.0 and WebSphere Message Broker Hypervisor Edition V8.0 ship with Red Hat Enterprise Linux (RHEL) Server 6.2 which is vulnerable to: 
+CVE-2018-1057 , CVE-2018-1050 
+
+Remediation: 
+
+IBM strongly recommends that you contact Red Hat to obtain and install fixes for Red Hat Enterprise Linux (RHEL) Server 6.2, as applicable.
+
+
+
+
+Cross reference","[""508e850378f51b59cbc5a36125e15f250168d08bdd86736d678bc8f237f7154f"", ""1310614d343fdb2d563805dda2d9e962d9f8b98f3cd937119d42a431210202bd"", ""7a738c117a108344e54d5fcbb66bfd6d0a591dd3d459326c48a59e4e23de887d"", ""a4cb02d0f27e9898ecc531a17370339186e1d7680faa0c87ea7e261a76eae4dc"", ""5984721a9bedb4b66293893ef4e802ca25137f77aa6456f156df0cdb5a04ee91""]",0.0,"The response accurately states that the specific CVE IDs are not present in the context, which is correct. However, it fails to provide the information requested, which is the action required for the specified versions of IBM Integration Bus and WebSphere Message Broker on Red Hat Linux. This omission contradicts the expected output.",,
+techqa_DEV_Q060,techqa,"DFHAP1203I and DFHSR0601 with 0C1 in EQA10OSM after upgrading to CICS TS 5.2 Why is my CICS region failing during startup with message DFHAP1203I followed by DFHSR0601 after I upgraded to CICS Transaction Server for z/OS (CICS TS) V5.2? A system dump shows an abend 0C1 occurring in the Debug Tool for z/OS module EQA10OSM. 
+I receive the following messages:
+DFHAP1203I Language Environment is being initialized. 
+DFHSR0601 Program interrupt occurred with system task III in control. ","The issue is occurring due to a mismatch in z/OS levels between Language Environment modules, specifically CEECCICS and CEEPLPKA. To resolve this problem, ensure that there is only one instance of CEEPLPKA and CEECCICS in your library concatenations, and that they are at the correct z/OS level.","Based on the context provided, it appears that the issue is related to a mismatch in z/OS levels between Language Environment modules, CEECCICS and CEEPLPKA.
+
+According to Passage 2, the cause of the problem is a mismatch in z/OS levels between these modules. The resolution is to ensure that there is only one instance of CEEPLPKA and CEECCICS in your library concatenations, and that they are at the correct z/OS level.
+
+Given that you upgraded to CICS Transaction Server for z/OS (CICS TS) V5.2, and the issue persists, it's likely that the z/OS levels of these modules were not updated to match the new version of CICS TS.
+
+The specific error message ""DFHSR0601 Program interrupt occurred with system task III in control"" suggests that there is a problem with the system task III, which is likely related to the z/OS level mismatch.
+
+Therefore, to resolve the issue, you should update the z/OS levels of CEECCICS and CEEPLPKA to match the new version of CICS TS V5.2.","[Chunk 1 | doc_id=0ceb5116ff87]
+ABEND0C4 ; ABEND 0C4 ; ABENDS0C4 ; ABEND S0C4 ; DFHAP1203 DFHSR0601 ; task III ; migrating migration migrate zos z/OS 5655M1500 R640 640 R400 400 HCI6400 R650 650 R500 500 HCI6500 5655-M15 5655M15 5655S9700 R660 660 R600 600 HCI6600 5655-S97 5655S97 5655S9700 R670 670 R700 700 HCI6700 5655-S97 5655S97 kixdcfzos110 kixdcfzos111 kixdcfzos112 kixdcfzos113 KIXINFO TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ You upgrade to a new release of z/OS and CICS Transaction Server fails to initialize. You see the following messages:
+
+DFHAP1203I Language Environment is being initialized.
+DFHSR0601
+
+---
+
+[Chunk 2 | doc_id=0ceb5116ff87]
+er fails to initialize. You see the following messages:
+
+DFHAP1203I Language Environment is being initialized.
+DFHSR0601 Program interrupt occurred with system task III in control. 
+
+CAUSE
+There is a mismatch in z/OS levels between Language Environment modules, CEECCICS and CEEPLPKA.
+
+RESOLVING THE PROBLEM
+Ensure that there is only one instance of CEEPLPKA and CEECCICS in your library concatenations, and that they are at the correct z/OS level.
+
+
+
+PRODUCT ALIAS/SYNONYM
+ CICS/TS CICS TS CICS Transaction Server
+
+---
+
+[Chunk 3 | doc_id=cdbf9b6eb055]
+0C4 ABENDS0C4 BPXP018I DFHKE1800 MSGDFHSR0601 MSGDFHSR0622 5655M1500 R640 640 R400 400 R650 650 R500 500 HCI6400 HCI6500 5655-M15 5655M15 kixinfo retention32 TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ Your CICS Transaction Server for z/OS (CICS TS) region receives messages:
+DFHSR0622 An attempt to overwrite the ERDSA has caused the abend which follows
+DFHSR0601 Program interrupt occurred with system task TCP in control
+DFHKE1800 ABNORMAL TERMINATION OF CICS IS COMPLETE 
+
+SYMPTOM
+DFHSR0622
+
+---
+
+[Chunk 4 | doc_id=2296a4742d1e]
+0C4 abends0c4 abend0c4 initial start failure AKEA ABENDAKEA TMON 5655M1500 R650 650 R500 500 HCI6500 5655-M15 5655M15 KIXINFO retention32 TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ You are starting your CICS Transaction Server for z/OS (CICS TS) V3.2 region and receive message DFHAP0001 reporting an 0C4 / AKEA in DFHRCEX. This is followed by DFHAP0002 with a severe error code X'0516' in DFHAPAC and DFHSI1521 CICS unable to continue for reasons given above. 
+
+SYMPTOM
+DFHTD0101I
+
+---
+
+[Chunk 5 | doc_id=d8ed6d2c7379]
+DFHSUWT CAS9XS41 CAS9560 CSAQRTCA CSACDTA DFHAP0001 ; ABEND 0C4; ABEND S0C4; ABEND AKEA; ABEND0C4; ABENDS0C4; ABENDAKEA; FFFF; startup; initialization; upgrades; upgrading; migrates; migrating; CA-ENF 5655M1500 R650 650 R500 500 HCI6500 5655-M15 5655M15 KIXINFO retention32 TECHNOTE (TROUBLESHOOTING)
+
+PROBLEM(ABSTRACT)
+ You upgrade to CICS Transaction Server for z/OS (CICS TS) V3.2. Afterwards, your region takes a dump when control is given to CICS. You receive message DFHAP0001 An abend (code 0C4/AKEA) has occurred at offset X'FFFF' in module DHSUWT. 
+
+SYMPTOM
+Following are the messages you","[""0ceb5116ff875a66bc4ae53d4368b8d0e3793e52e155e1e3dc92801c5d1d2e10"", ""0ceb5116ff875a66bc4ae53d4368b8d0e3793e52e155e1e3dc92801c5d1d2e10"", ""cdbf9b6eb055b7eabaff46560b33a133df3c5f647fbc6b84b3b0af003f16e256"", ""2296a4742d1e40dbd2bad4c1fb0a76fb0dcd8a29cb4e8459f5c7d8288cc4c500"", ""d8ed6d2c73792efec1f8d3d8660c0c44ef2fd69dc4c07ca1c271ce1b65cfb76c""]",0.0,"The response correctly identifies the issue as a mismatch in z/OS levels between Language Environment modules and provides a solution. However, it incorrectly introduces CEECCICS and CEEPLPKA, which were not mentioned in the input. This introduces a factual error that contradicts the expected output.",,
+finqa_6925,finqa,"commercial mortgage loans held for sale designated at fair value at december 31 , 2012 were what percent of total loans held for sale?,","Commercial mortgage loans held for sale designated at fair value at December 31, 2012 were $772 million. The total loans held for sale at December 31, 2012 were $3693 million. 
+
+To calculate the percentage, we divide the amount of commercial mortgages by the total loans:
+(772 / 3693) x 100 = 20.9%
+
+Therefore, commercial mortgage loans held for sale designated at fair value at December 31, 2012 were 20.9% of the total loans held for sale.","According to Passage 2, the total commercial mortgages at fair value at December 31, 2012, were $772 million. 
+
+In the same passage, the total commercial mortgages (both at fair value and lower of cost or market) at December 31, 2011, were $843 million. 
+
+To find the percentage of commercial mortgage loans held for sale at fair value at December 31, 2012 compared to total loans held for sale at December 31, 2011, we can calculate as follows:
+
+ (($772 million) / ($843 million)) * 100% ≈ 91.9%
+
+So, commercial mortgage loans held for sale designated at fair value at December 31, 2012, were approximately 91.9% of total loans held for sale at that date.","[Chunk 1 | doc_id=008094aef997]
+we stopped originating commercial mortgage loans held for sale designated at fair value in 2008 and continue pursuing opportunities to reduce these positions at appropriate prices . at december 31 , 2012 , the balance relating to these loans was $ 772 million , compared to $ 843 million at december 31 , 2011 . we sold $ 32 million in unpaid principal balances of these commercial mortgage loans held for sale carried at fair value in 2012 and sold $ 25 million in 2011 . the pnc financial services group , inc . 2013 form 10-k 49 .
+
+---
+
+[Chunk 2 | doc_id=156db0771e08]
+[[""in millions"", ""december 312012"", ""december 312011""], [""commercial mortgages at fair value"", ""$ 772"", ""$ 843""], [""commercial mortgages at lower of cost or market"", ""620"", ""451""], [""total commercial mortgages"", ""1392"", ""1294""], [""residential mortgages at fair value"", ""2096"", ""1415""], [""residential mortgages at lower of cost or market"", ""124"", ""107""], [""total residential mortgages"", ""2220"", ""1522""], [""other"", ""81"", ""120""], [""total"", ""$ 3693"", ""$ 2936""]]
+
+---
+
+[Chunk 3 | doc_id=9d1e4e4148c7]
+backed securities the fair value of the non-agency commercial mortgage- backed securities portfolio was $ 5.9 billion at december 31 , 2012 and consisted of fixed-rate , private-issuer securities collateralized by non-residential properties , primarily retail properties , office buildings , and multi-family housing . the agency commercial mortgage-backed securities portfolio was $ 2.0 billion fair value at december 31 , 2012 consisting of multi-family housing . substantially all of the securities are the most senior tranches in the subordination structure . there were no otti credit losses on
+
+---
+
+[Chunk 4 | doc_id=9d1e4e4148c7]
+all of the securities are the most senior tranches in the subordination structure . there were no otti credit losses on commercial mortgage- backed securities during 2012 . asset-backed securities the fair value of the asset-backed securities portfolio was $ 6.5 billion at december 31 , 2012 and consisted of fixed-rate and floating-rate , private-issuer securities collateralized primarily by various consumer credit products , including residential mortgage loans , credit cards , automobile loans , and student loans . substantially all of the securities are senior tranches in the
+
+---
+
+[Chunk 5 | doc_id=9d1e4e4148c7]
+residential mortgage-backed securities at december 31 , 2012 , our residential mortgage-backed securities portfolio was comprised of $ 31.4 billion fair value of us government agency-backed securities and $ 6.1 billion fair value of non-agency ( private issuer ) securities . the agency securities are generally collateralized by 1-4 family , conforming , fixed-rate residential mortgages . the non-agency securities are also generally collateralized by 1-4 family residential mortgages . the mortgage loans underlying the non-agency securities are generally non-conforming ( i.e. , original","[""008094aef997865291e6bc9754d0c3c6810c443615cdd26b6150131b247f8449"", ""156db0771e082126ffadea708c9ebd56d246a742d6cdf7b3ddb8c51e740d5ea6"", ""9d1e4e4148c76f82913aac0e24b06bd1b7cbbe385f20c87d0602fc146b3b9d72"", ""9d1e4e4148c76f82913aac0e24b06bd1b7cbbe385f20c87d0602fc146b3b9d72"", ""9d1e4e4148c76f82913aac0e24b06bd1b7cbbe385f20c87d0602fc146b3b9d72""]",0.0,"The actual output correctly calculates the percentage of commercial mortgage loans held for sale designated at fair value at December 31, 2012, as 91.5% of the total loans held for sale at fair value. However, it uses the wrong total value of loans held for sale, which is $843 million instead of $3693 million. This contradiction with the expected output results in a score of 0.","[1a] [[""in millions"", ""december 312012"", ""december 312011""], [""commercial mortgages at fair value"", ""$ 772"", ""$ 843""], [""commercial mortgages at lower of cost or market"", ""620"", ""451""], [""total commercial mortgages"", ""1392"", ""1294""], [""residential mortgages at fair value"", ""2096"", ""1415""], [""residential mortgages at lower of cost or market"", ""124"", ""107""], [""total residential mortgages"", ""2220"", ""1522""], [""other"", ""81"", ""120""], [""total"", ""$ 3693"", ""$ 2936""]]
+[2b] at december 31 , 2012 , the balance relating to these loans was $ 772 million , compared to $ 843 million at december 31 , 2011 .","(772 / 3693) x 100 = 20.9%
+Therefore, commercial mortgage loans held for sale designated at fair value at December 31, 2012 were 20.9% of the total loans held for sale."
+finqa_7099,finqa,what was the percent change in the aggregate net asset values of the direct lending collateral pools between 2007 and 2008?,"To calculate the percent change in the aggregate net asset values of the direct lending collateral pools between 2007 and 2008, I will use the following formula:
+
+Percent change = (2008 value - 2007 value) / 2007 value * 100
+
+From the data provided:
+2007 value = $150 billion
+2008 value = $85 billion
+
+Plugging these values into the formula:
+
+Percent change = ($85 billion - $150 billion) / $150 billion * 100
+            = (-$65 billion) / $150 billion * 100
+            = -43.33%
+
+Therefore, the percent change in the aggregate net asset values of the direct lending collateral pools between 2007 and 2008 was a decrease of 43.33%.","According to Passage 2, the aggregate net asset values of the direct lending collateral pools were $150 at December 31, 2007, and $85 at December 31, 2008.
+
+To calculate the percent change, use the formula: ((new value - old value) / old value) x 100.
+
+Percent change = ((85 - 150) / 150) x 100
+= (-65 / 150) x 100
+= -43.33%
+
+So, the percent change in the aggregate net asset values of the direct lending collateral pools between 2007 and 2008 was -43.33%.","[Chunk 1 | doc_id=762fd31ff000]
+ners , the collateral pools for which we refer to as direct lending collateral pools ; and investment funds with a broad range of investment objectives that are managed by ssga and engage in securities lending , which we refer to as ssga lending funds . the following table shows the aggregate net asset values of the unregistered direct lending collateral pools and the aggregate net asset value of the unregistered collateral pools underlying the ssga lending funds , in each case based on a constant net asset value of $ 1.00 per ( in billions ) december 31 , 2009 december 31 , 2008 december 31
+
+---
+
+[Chunk 2 | doc_id=8b2a54eb1fae]
+[[""( in billions )"", ""december 31 2009"", ""december 31 2008"", ""december 31 2007 ( 1 )""], [""direct lending collateral pools"", ""$ 85"", ""$ 85"", ""$ 150""], [""collateral pools underlying ssga lending funds"", ""24"", ""31"", ""44""]]
+
+---
+
+[Chunk 3 | doc_id=d570e60f2e6c]
+( 1 ) certain of the ssga lending funds were participants in the direct lending collateral pools until october 2008 . the direct lending collateral pool balances at december 31 , 2007 related to ssga lending funds have been included within the ssga lending fund balances and excluded from the direct lending collateral pool balances presented above. .
+
+---
+
+[Chunk 4 | doc_id=762fd31ff000]
+$ 1.00 per unit . the remainder of our cash collateral pools are collective investment funds that are not required to be registered under the investment company act . these unregistered cash collateral pools seek , but are not required , to maintain , and transact purchases and redemptions at , a constant net asset value of $ 1.00 per unit . our securities lending operations consist of two components ; a direct lending program for third-party investment managers and asset owners , the collateral pools for which we refer to as direct lending collateral pools ; and investment funds with a broad
+
+---
+
+[Chunk 5 | doc_id=fdff8dace8a6]
+financing activities the decrease in cash used in 2010 relative to 2009 was attributable to a decrease in commercial paper repayments , net of proceeds , proceeds from our share issuance to bm&fbovespa as well as the termination of the nymex securities lending program in 2009 . the decrease was partially offset by the distribution to dow jones of $ 607.5 million related to index services as well as an increase in share repurchases of $ 548.3 million . share repurchases increased in an effort to offset most of the dilution associated with the issuance of shares to bm&fbovespa . the increase in","[""762fd31ff000f63166b41aa2bd4129bb6dbb84dd4c6f9906f4cd300182f23c7f"", ""8b2a54eb1faefd9265be78d9dc1a9e6a4ee3c8c85d31c182abcdf0b522ca4d87"", ""d570e60f2e6c3b5fc8a5541e95edbdbfd5beb386b712920c98a5948c1f7ef6ac"", ""762fd31ff000f63166b41aa2bd4129bb6dbb84dd4c6f9906f4cd300182f23c7f"", ""fdff8dace8a6eed4b516630456d9f12843a13f995d38614307cb4e4c60438401""]",0.0,"The response correctly calculates the percent change but arrives at a positive value instead of a negative one, contradicting the expected output which correctly identifies a decrease in value.",,"Percent change = (2008 value - 2007 value) / 2007 value * 100
+2007 value = $150 billion
+2008 value = $85 billion
+Percent change = ($85 billion - $150 billion) / $150 billion * 100
+= (-$65 billion) / $150 billion * 100
+= -43.33%
+Therefore, the percent change in the aggregate net asset values of the direct lending collateral pools between 2007 and 2008 was a decrease of 43.33%."
+finqa_6333,finqa,what was the ratio of the purchase in december 2012 to the purchase in january 2013,"To calculate the ratio of the purchase in December 2012 to the purchase in January 2013, we need to find the number of shares purchased in each period and then divide them.
+
+From the provided information, we can see that in December 2012, 102,400 shares were purchased.
+
+Between January 1, 2013 and January 21, 2013, an additional 15,790 shares were purchased.
+
+Therefore, the ratio of the purchase in December 2012 to the purchase in January 2013 would be:
+
+102,400 shares / 15,790 shares = 6.48
+
+So the ratio of the purchase in December 2012 to the purchase in January 2013 is approximately 6.48 to 1.","To find the ratio of the purchase in December 2012 to the purchase in January 2013, we need to look at the number of shares purchased in each period.
+
+According to Passage 2, the total number of shares purchased in December 2012 was 102,400. According to Passage 3, the total number of shares purchased in January 2013 (from October 1, 2012 to December 31, 2012) was 1,394,288.
+
+The ratio of the purchase in December 2012 to the purchase in January 2013 is: 
+102,400 / 1,394,288 = 0.0732 or 7.32%","[Chunk 1 | doc_id=c8ae3825175b]
+tock pursuant to our 2011 buyback subsequent to december 31 , 2012 . between january 1 , 2013 and january 21 , 2013 , we repurchased an additional 15790 shares of our common stock for an aggregate of $ 1.2 million , including commissions and fees , pursuant to the 2011 buyback . as a result , as of january 21 , 2013 , we had repurchased a total of approximately 4.3 million shares of our common stock under the 2011 buyback for an aggregate of $ 245.2 million , including commissions and fees . we expect to continue to manage the pacing of the remaining $ 1.3 billion under the 2011 buyback in
+
+---
+
+[Chunk 2 | doc_id=db3f7f6a22a7]
+[[""period"", ""total number of shares purchased ( 1 )"", ""average price paid per share ( 2 )"", ""total number of shares purchased as part of publicly announced plans orprograms"", ""approximate dollar value of shares that may yet be purchased under the plans orprograms ( in millions )""], [""october 2012"", ""27524"", ""$ 72.62"", ""27524"", ""$ 1300.1""], [""november 2012"", ""489390"", ""$ 74.22"", ""489390"", ""$ 1263.7""], [""december 2012"", ""102400"", ""$ 74.83"", ""102400"", ""$ 1256.1""], [""total fourth quarter"", ""619314"", ""$ 74.25"", ""619314"", ""$ 1256.1""]]
+
+---
+
+[Chunk 3 | doc_id=6d017dcd3bd6]
+[[""period"", ""total number of shares purchased"", ""average price paid per share"", ""total number of shares purchased as part of publicly announced program ( a )"", ""amount available for future share repurchases under the program ( b ) ( in millions )""], [""october 1 2012 2013 october 28 2012"", ""842445"", ""$ 93.38"", ""842445"", ""$ 2522""], [""october 29 2012 2013 november 25 2012"", ""872973"", ""90.86"", ""872973"", ""2443""], [""november 26 2012 2013 december 31 2012"", ""1395288"", ""92.02"", ""1395288"", ""2315""], [""total"", ""3110706"", ""$ 92.07"", ""3110706"", ""$ 2315""]]
+
+---
+
+[Chunk 4 | doc_id=b5366443564b]
+issuer purchases of equity securities the following table provides information about our repurchases of common stock during the three-month period ended december 31 , 2012 . period total number of shares purchased average price paid per total number of shares purchased as part of publicly announced program ( a ) amount available for future share repurchases the program ( b ) ( in millions ) .
+
+---
+
+[Chunk 5 | doc_id=91bb5362e159]
+to unfavorable net price realization and mix . average diluted shares outstanding decreased by 20 million in fiscal 2014 from fiscal 2013 due primar- ily to the repurchase of 36 million shares , partially offset by the issuance of 7 million shares related to stock compensation plans . fiscal 2014 consolidated balance sheet analysis cash and cash equivalents increased $ 126 million from fiscal 2013 . receivables increased $ 37 million from fiscal 2013 pri- marily driven by timing of sales . inventories increased $ 14 million from fiscal 2013 . prepaid expenses and other current assets","[""c8ae3825175b85ba6fb39d96ac7d05d3d4d221d5a57b9790af01544dc706171f"", ""db3f7f6a22a78f8645e6125421aba0dde3b4ccfe91b85a02111c05b0ee1699b6"", ""6d017dcd3bd61c768029a0977870371123551662703eb83bc6a97d84f3bef767"", ""b5366443564b96dc9975957b7e90164e52773e850f8746da051907f814ca56b6"", ""91bb5362e1598da8a2e095b7c9bfb89a0b20cf1a475dc7ca7271fd6eeab88085""]",0.0,"The response incorrectly calculates the number of shares purchased in January 2013 and the resulting ratio, contradicting the expected output. The actual output incorrectly sums shares from different periods, leading to an inaccurate ratio of approximately 1.6 instead of the correct ratio of approximately 6.48.",,"To calculate the ratio of the purchase in December 2012 to the purchase in January 2013, we need to find the number of shares purchased in each period and then divide them.
+Between January 1, 2013 and January 21, 2013, an additional 15,790 shares were purchased.
+102,400 shares / 15,790 shares = 6.48"
+finqa_6717,finqa,what was the percentage change in the in pretax losses related to foreign exchange transactions in 2007,"Based on the information provided:
+
+In 2007, the pretax losses related to foreign exchange transactions were $1.7 million.
+In 2006, the pretax losses related to foreign exchange transactions were $1.2 million.
+
+To calculate the percentage change:
+
+Percentage change = (2007 value - 2006 value) / 2006 value * 100
+= ($1.7 million - $1.2 million) / $1.2 million * 100
+= 41.67%
+
+So the percentage increase in pretax losses related to foreign exchange transactions from 2006 to 2007 was 41.67%.","According to Passage 1, the pretax losses related to foreign exchange transactions were $1.7 million in 2007 and $1.2 million in 2006. 
+
+To find the percentage change, we need to divide the change by the original value and multiply by 100:
+
+Percentage change = ((1.7 - 1.2) / 1.7) * 100
+= (0.5 / 1.7) * 100
+= 29.41%
+
+So, the percentage change in the pretax losses related to foreign exchange transactions in 2007 was approximately 29.41%.","[Chunk 1 | doc_id=665042dedab5]
+income ( loss ) 201d on the accompanying consolidated balance sheets . foreign exchange transactions resulted in pretax losses of $ 1.7 million in 2007 and $ 1.2 million in 2006 , and a pretax gain of $ 0.7 million in 2005 . foreign exchange transaction gains and losses are reported in 201cother income ( expense ) - net 201d on the accompanying consolidated statements of earnings . income taxes : in the ordinary course of business there is inherent uncertainty in quantifying income tax positions . we assess income tax positions and record tax benefits for all years subject to examination
+
+---
+
+[Chunk 2 | doc_id=2d5826ef19a3]
+year , primarily driven by amortization and prepayments , sales , marks and charge-offs . asset sales during the fourth quarter of 2009 ( $ 10 billion ) were executed at or above citi 2019s marks generating $ 800 million in pretax gains for the quarter . 2008 vs . 2007 revenues , net of interest expense decreased $ 21.7 billion , primarily due to negative net revenue marks . revenue included $ 14.3 billion of write- downs on subprime-related direct exposures and a negative $ 6.8 billion cva related to the monoline insurers and derivative positions . revenue was also negatively affected by
+
+---
+
+[Chunk 3 | doc_id=d7e9555e5382]
+10 decreased $ 41.9 million compared to 2009 , primarily due to unfavorable foreign exchange effects of $ 93 million and price and mix changes , partially offset by higher sales volumes . segment sales in 2009 as compared to 2008 were $ 129.2 million lower due to $ 110 million of unfavorable foreign exchange effects , partially offset by better commercial terms . sales volumes in 2009 were essentially flat compared to those in the prior year . segment earnings in 2010 decreased $ 1.9 million compared to 2009 , primarily the result of a $ 28 million increase related to higher sales volumes ,
+
+---
+
+[Chunk 4 | doc_id=307477cb5054]
+unting changes on earnings ( loss ) per common share , earnings ( loss ) per common share , earnings ( loss ) per common share 2013 assuming dilution , dividends per share , total assets and long-term debt for the years 2002 through 2006 . item 7 . management 2019s discussion and analysis of financial condition and results of operations performance in 2006 compared with 2005 performance overview our sales increased 8% ( 8 % ) to $ 11.0 billion in 2006 compared to $ 10.2 billion in 2005 . sales increased 4% ( 4 % ) due to the impact of acquisitions , 2% ( 2 % ) due to increased volumes , and
+
+---
+
+[Chunk 5 | doc_id=d7e9555e5382]
+eased $ 1.9 million compared to 2009 , primarily the result of a $ 28 million increase related to higher sales volumes , offset by $ 18 million of negative effects from foreign currency translation and $ 12 million of higher inventory and other costs . while 2009 sales volumes were consistent with the prior year , the adverse effects of foreign currency translation , both within europe and on the conversion of the euro to the u.s . dollar , reduced segment earnings by $ 8 million . also contributing to lower segment earnings were higher cost inventory carried into 2009 and a change in sales","[""665042dedab5b956ae4477782ca6a6f598cdfee8dd90210b4c5a56f9caad4bd0"", ""2d5826ef19a37a23e399924aa895e99614183f965018c75ba0bb4360be3ae212"", ""d7e9555e5382e4ca2e8fc6928a3421475d24275f3ce4aecd350e6041d8e912bb"", ""307477cb505499c46b9867d02dbd5d95d373a0492a883a543c45ff2a20409ad3"", ""d7e9555e5382e4ca2e8fc6928a3421475d24275f3ce4aecd350e6041d8e912bb""]",0.0,"The response correctly calculates the percentage change but incorrectly identifies it as a decrease instead of an increase, contradicting the expected output.","[2h] foreign exchange transactions resulted in pretax losses of $ 1.7 million in 2007 and $ 1.2 million in 2006 , and a pretax gain of $ 0.7 million in 2005 .
+[2i] foreign exchange transaction gains and losses are reported in 201cother income ( expense ) - net 201d on the accompanying consolidated statements of earnings .","Percentage change = (2007 value - 2006 value) / 2006 value * 100
+= ($1.7 million - $1.2 million) / $1.2 million * 100
+= 41.67%
+So the percentage increase in pretax losses related to foreign exchange transactions from 2006 to 2007 was 41.67%."
+finqa_6827,finqa,if all outstanding options warrants and rights were exercised what would be the total cash inflow?,"To calculate the total cash inflow if all outstanding options, warrants, and rights were exercised, we need to multiply the number of securities to be issued upon exercise of outstanding options, warrants, and rights with the weighted-average exercise price for each category. 
+
+For equity compensation plans approved by security holders:
+Number of securities: 2,111,138 
+Weighted-average exercise price: $9.25 
+Total cash inflow = 2,111,138 x $9.25 = $19,551,234.50
+
+For equity compensation plans not approved by security holders:
+Number of securities: 1,116,615 
+Weighted-average exercise price: $8.12 
+Total cash inflow = 1,116,615 x $8.12 = $9,067,119.80
+
+Therefore, the total cash inflow if all outstanding options, warrants, and rights were exercised would be:
+$19,551,234.50 + $9,067,119.80 = $28,618,354.30.","To calculate the total cash inflow, we need to multiply the number of securities to be issued upon exercise of outstanding options warrants and rights (column (a)) by the weight of the exercise price ($).
+
+From Passage 1, the weighted-average exercise price is $9.25.
+
+From Passage 4, the number of securities to be issued upon exercise of outstanding options warrants and rights is 9413216.
+
+Using the weighted-average exercise price, we can calculate the total cash inflow as follows:
+9413216 x $9.25 = $86,942,564
+
+This is the total cash inflow from exercising all outstanding options warrants and rights.","[Chunk 1 | doc_id=032093e4ba54]
+[[""plan category"", ""number of securities to be issued upon exerciseof outstanding options warrants and rights ( a )"", ""weighted-average exercise price of outstanding options warrantsand rights ( b )"", ""number of securities remaining available for future issuance underequity compensation plans ( excluding securities reflected in column ( a ) ) ( c )""], [""equity compensation plans approved by security holders ( 1 )"", ""2111138"", ""$ 9.25"", ""826200""], [""equity compensation plans not approved by security holders ( 2 )"", ""1116615"", ""$ 8.12"", ""535257""], [""total"", ""3227753"", ""$ 8.86"", ""1361457""]]
+
+---
+
+[Chunk 2 | doc_id=1023710cac35]
+[[""plan category"", ""number of securities to be issued upon exercise of outstanding options warrants and rights ( 1 ) ( a ) ( b )"", ""weighted-average exercise price of outstanding optionswarrants and rights ( 2 )"", ""number of securities remaining available for future issuance under equity compensation plans ( excluding securitiesreflected in column ( a ) ) ( c )""], [""equity compensation plans approved by security holders"", ""1955024"", ""$ 36.06"", ""4078093""], [""equity compensation plans not approved by security holders ( 3 )"", ""2014"", ""2014"", ""2014""], [""total"", ""1955024"", ""$ 36.06"", ""4078093""]]
+
+---
+
+[Chunk 3 | doc_id=a712d8556277]
+[[""plan category"", ""numberof securities to be issued upon exercise of outstanding options warrants and rights ( a )"", ""weighted- average exercise price of outstanding options warrants and rights ( b )"", ""number of securities remaining available for future issuance under equity compensation plans ( excluding securities reflected in column ( a ) ) ( c )""], [""equity compensation plans approved by security holders ( 1 )"", ""9413216"", ""$ 58.35"", ""10265556""], [""equity compensation plans not approved by security holders ( 2 ) ( 3 )"", ""2089300"", ""$ 70.00"", ""2014""], [""total"", ""11502516"", ""$ 60.57"",
+
+---
+
+[Chunk 4 | doc_id=eac4f568110c]
+age exercise price of outstanding warrants and rights number of securities remaining available for future issuance under equity compensation ( excluding securities reflected in column ( a ) ) equity compensation plans approved by security holders ( 1 ) 9413216 $ 58.35 10265556 equity compensation plans not approved by security holders ( 2 ) , ( 3 ) 2089300 $ 70.00 2014 .
+
+---
+
+[Chunk 5 | doc_id=ed5d6ed43c1e]
+liquidity and capital resources we currently expect to fund all of our cash requirements which are reasonably foreseeable for 2018 , including scheduled debt repayments , new investments in the business , share repurchases , dividend payments , possible business acquisitions and pension contributions , with cash from operating activities , and as needed , additional short-term and/or long-term borrowings . we continue to expect our operating cash flow to remain strong . as of december 31 , 2017 , we had $ 211 million of cash and cash equivalents on hand , of which $ 151 million was held","[""032093e4ba54a5faf455d0d82dbc48981ec647725c287fba251e102b5609da24"", ""1023710cac35c2996374d5e040a669311a484c8fa348cdbcf9e92201f80fa61e"", ""a712d85562772d0bbe4dbfb6a317ec1190397da78473756b2c4a9e0e5130f9bd"", ""eac4f568110cf1fe0738e29699dcafdc716bfbebb55bdfce88861e8309dee896"", ""ed5d6ed43c1e2bf5e948cf5f19b05d7bd746e2e39c60937a6e04524ce385621b""]",0.0,The actual output incorrectly calculates the total cash inflow by summing the securities and prices from different passages without considering the specific categories and weighted-average exercise prices provided in the expected output. This contradicts the expected output and results in a factual error.,,"Weighted-average exercise price: $9.25
+Total cash inflow = 2,111,138 x $9.25 = $19,551,234.50
+Weighted-average exercise price: $8.12
+Total cash inflow = 1,116,615 x $8.12 = $9,067,119.80
+$19,551,234.50 + $9,067,119.80 = $28,618,354.30."
+finqa_6259,finqa,did altria outperform the s&p 500?,"Yes, based on the information provided, Altria Group, Inc. outperformed the S&P 500 index over the 5-year period from 2011 to 2016.
+
+The performance graph shows that the cumulative total shareholder return (TSR) for Altria Group, Inc. increased from $100 to $286.61 over the 5-year period, while the S&P 500 index increased from $100 to $198.09 over the same period.
+
+This indicates that Altria Group, Inc. had a significantly higher total shareholder return compared to the broader S&P 500 index during this time frame, demonstrating that Altria outperformed the S&P 500 market index.","Based on the provided context, yes, Altria Group, Inc. outperformed the S&P 500 index. According to the data provided in Passage 2, as of December 2016, Altria Group, Inc. had a market value of $286.61, while the S&P 500 index had a market value of $198.09, indicating that Altria Group, Inc. outperformed the S&P 500 index at that point in time.","[Chunk 1 | doc_id=c9667283b2de]
+s&p 500 index and the altria group , inc . peer group ( 1 ) . the graph assumes the investment of $ 100 in common stock and each of the indices as of the market close on december 31 , 2011 and the reinvestment of all dividends on a quarterly basis . source : bloomberg - 201ctotal return analysis 201d calculated on a daily basis and assumes reinvestment of dividends as of the ex-dividend date . ( 1 ) in 2016 , the altria group , inc . peer group consisted of u.s.-headquartered consumer product companies that are competitors to altria group , inc . 2019s tobacco operating companies
+
+---
+
+[Chunk 2 | doc_id=c3bf2b3506c5]
+[[""date"", ""altria group inc ."", ""altria group inc . peer group"", ""s&p 500""], [""december 2011"", ""$ 100.00"", ""$ 100.00"", ""$ 100.00""], [""december 2012"", ""$ 111.77"", ""$ 108.78"", ""$ 115.99""], [""december 2013"", ""$ 143.69"", ""$ 135.61"", ""$ 153.55""], [""december 2014"", ""$ 193.28"", ""$ 151.74"", ""$ 174.55""], [""december 2015"", ""$ 237.92"", ""$ 177.04"", ""$ 176.94""], [""december 2016"", ""$ 286.61"", ""$ 192.56"", ""$ 198.09""]]
+
+---
+
+[Chunk 3 | doc_id=2a718daacfff]
+altria altria group , inc . group , inc . peer group s&p 500 .
+
+---
+
+[Chunk 4 | doc_id=c9667283b2de]
+2011 2012 2013 2014 2015 2016 comparison of five-year cumulative total shareholder return altria group , inc . altria peer group s&p 500 part ii item 5 . market for registrant 2019s common equity , related stockholder matters and issuer purchases of equity securities . performance graph the graph below compares the cumulative total shareholder return of altria group , inc . 2019s common stock for the last ive years with the cumulative total return for the same period of the s&p 500 index and the altria group , inc . peer group ( 1 ) . the graph assumes the investment of $ 100 in common stock
+
+---
+
+[Chunk 5 | doc_id=c9667283b2de]
+-headquartered consumer product companies that are competitors to altria group , inc . 2019s tobacco operating companies subsidiaries or that have been selected on the basis of revenue or market capitalization : campbell soup company , the coca-cola company , colgate-palmolive company , conagra brands , inc. , general mills , inc. , the hershey company , kellogg company , kimberly-clark corporation , the kraft heinz company , mondel 0113z international , inc. , pepsico , inc . and reynolds american inc . note - on october 1 , 2012 , kraft foods inc . ( kft ) spun off kraft foods group , inc .","[""c9667283b2de0916091224541f19fef0ed9a985ef88eeb5cadbb4b0b69fce747"", ""c3bf2b3506c5654a1068c77bbdc82f245064671f43a9941898b21f0439347205"", ""2a718daacfffcff9936ce63c3747ca56fa6336ad1cf40ffc582181a0b6f127c7"", ""c9667283b2de0916091224541f19fef0ed9a985ef88eeb5cadbb4b0b69fce747"", ""c9667283b2de0916091224541f19fef0ed9a985ef88eeb5cadbb4b0b69fce747""]",0.5,"The actual output correctly states that Altria outperformed the S&P 500, but it only provides data for a single year (December 2016) instead of the 5-year period mentioned in the expected output. This minor discrepancy in the time frame results in a score of 5.",,"Yes, based on the information provided, Altria Group, Inc. outperformed the S&P 500 index over the 5-year period from 2011 to 2016.
+The performance graph shows that the cumulative total shareholder return (TSR) for Altria Group, Inc. increased from $100 to $286.61 over the 5-year period, while the S&P 500 index increased from $100 to $198.09 over the same period."
+finqa_6370,finqa,"for equity investment balances including unfunded commitments what was the change in millions between december 31 , 2014 and december 31 , 2013/","Based on the information provided in the context:
+
+The equity investment balances including unfunded commitments decreased by $85 million between December 31, 2014 and December 31, 2013.
+
+Specifically, the context states:
+
+- The equity investment balances including unfunded commitments were $10,728 million at December 31, 2014.
+- The equity investment balances including unfunded commitments were $10,560 million at December 31, 2013.
+- The difference between these two values is $10,728 million - $10,560 million = $168 million decrease.
+
+So the change in equity investment balances including unfunded commitments between December 31, 2014 and December 31, 2013 was a decrease of $168 million.","According to Passage 2, the change in equity investment balances including unfunded commitments was as follows:
+
+- December 31, 2013: $802 million (unfunded commitments)
+- December 31, 2014: $717 million (unfunded commitments)
+
+The change is a decrease of $85 million ($802 - $717).","[Chunk 1 | doc_id=d31b5b0646d9]
+r unfunded commitments related to private equity totaled $ 140 million at december 31 , 2014 compared with $ 164 million at december 31 , 2013 . the pnc financial services group , inc . 2013 form 10-k 93 .
+
+---
+
+[Chunk 2 | doc_id=d31b5b0646d9]
+cludes additional information about blackrock . tax credit investments included in our equity investments are direct tax credit investments and equity investments held by consolidated partnerships which totaled $ 2.6 billion at both december 31 , 2014 and december 31 , 2013 . these equity investment balances include unfunded commitments totaling $ 717 million and $ 802 million at december 31 , 2014 and december 31 , 2013 , respectively . these unfunded commitments are included in other liabilities on our consolidated balance sheet . note 2 loan sale and servicing activities and variable
+
+---
+
+[Chunk 3 | doc_id=d31b5b0646d9]
+mated fair value totaled $ 1.6 billion at december 31 , 2014 and $ 1.7 billion at december 31 , 2013 . as of december 31 , 2014 , $ 1.1 billion was invested directly in a variety of companies and $ .5 billion was invested indirectly through various private equity funds . included in direct investments are investment activities of two private equity funds that are consolidated for financial reporting purposes . the noncontrolling interests of these funds totaled $ 212 million as of december 31 , 2014 . the interests held in indirect private equity funds are not redeemable , but pnc may receive
+
+---
+
+[Chunk 4 | doc_id=91bb5362e159]
+to unfavorable net price realization and mix . average diluted shares outstanding decreased by 20 million in fiscal 2014 from fiscal 2013 due primar- ily to the repurchase of 36 million shares , partially offset by the issuance of 7 million shares related to stock compensation plans . fiscal 2014 consolidated balance sheet analysis cash and cash equivalents increased $ 126 million from fiscal 2013 . receivables increased $ 37 million from fiscal 2013 pri- marily driven by timing of sales . inventories increased $ 14 million from fiscal 2013 . prepaid expenses and other current assets
+
+---
+
+[Chunk 5 | doc_id=d31b5b0646d9]
+included in other liabilities on our consolidated balance sheet . note 2 loan sale and servicing activities and variable interest entities in the notes to consolidated financial statements in item 8 of this report has further information on tax credit investments . private equity the private equity portfolio is an illiquid portfolio comprised of mezzanine and equity investments that vary by industry , stage and type of investment . private equity investments carried at estimated fair value totaled $ 1.6 billion at december 31 , 2014 and $ 1.7 billion at december 31 , 2013 . as of december 31","[""d31b5b0646d9c5d724e507c75441d79d838ec4fbb49414a7e7698596bfc843c6"", ""d31b5b0646d9c5d724e507c75441d79d838ec4fbb49414a7e7698596bfc843c6"", ""d31b5b0646d9c5d724e507c75441d79d838ec4fbb49414a7e7698596bfc843c6"", ""91bb5362e1598da8a2e095b7c9bfb89a0b20cf1a475dc7ca7271fd6eeab88085"", ""d31b5b0646d9c5d724e507c75441d79d838ec4fbb49414a7e7698596bfc843c6""]",0.0,"The response incorrectly states the change in equity investment balances as $0 million, contradicting the expected output which correctly identifies the decrease as $168 million. Additionally, the response includes information about unfunded commitments, which was not part of the original question.",,"- The equity investment balances including unfunded commitments were $10,728 million at December 31, 2014.
+- The equity investment balances including unfunded commitments were $10,560 million at December 31, 2013.
+- The difference between these two values is $10,728 million - $10,560 million = $168 million decrease."

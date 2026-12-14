@@ -1,97 +1,78 @@
 """Independent evaluation: Contextual Recall (Recall@K)."""
 
 import argparse
-from deepeval import evaluate
-from deepeval.evaluate import AsyncConfig, CacheConfig
 from deepeval.metrics import ContextualRecallMetric
 from deepeval.test_case import LLMTestCase
 from dotenv import load_dotenv
 
 from evals.harness import (
     DEFAULT_COLLECTION,
-    DEFAULT_EMBED_MODEL,
     DEFAULT_TEST_CSV,
+    DEFAULT_TOP_K,
     ChromaNomicRetriever,
     build_judge,
     load_goldens,
-    print_summary,
-    summarize_by_metric,
+    run_single_metric,
 )
 
 load_dotenv()
-
 THRESHOLD = 0.7
-TOP_K = 5
 
 
 def run(
-    retriever,
-    judge_model: str = "qwen2.5:3b",
+    retriever: ChromaNomicRetriever,
+    judge_model: str = "qwen2.5:7b",
     limit: int | None = None,
-    chunk_size: int = 400,
-    chunk_overlap: int = 80,
-):
-    goldens = load_goldens(DEFAULT_TEST_CSV, limit=limit)
-
-    test_cases = []
-    for g in goldens:
-        retrieval_context = retriever.invoke(g["query"])
-        test_cases.append(
-            LLMTestCase(
-                input=g["query"],
-                expected_output=g["ideal_answer"],
-                retrieval_context=retrieval_context,
-                actual_output="(generator not evaluated in this run)",
-            )
+    per_domain: int | None = None,
+    domain: str | None = None,
+    split: str = "test",
+) -> dict:
+    goldens = load_goldens(DEFAULT_TEST_CSV, limit=limit, per_domain=per_domain, domain=domain, split=split)
+    test_cases = [
+        LLMTestCase(
+            input=g["query"],
+            expected_output=g["ideal_answer"],
+            retrieval_context=retriever.invoke(g["query"]),
+            actual_output="(generator not evaluated in this run)",
         )
-
-    metrics = [
-        ContextualRecallMetric(
-            threshold=THRESHOLD,
-            model=build_judge(judge_model),
-            include_reason=True,
-        ),
+        for g in goldens
     ]
-
-    result = evaluate(
-        test_cases=test_cases,
-        metrics=metrics,
-        async_config=AsyncConfig(run_async=False),
-        cache_config=CacheConfig(use_cache=False, write_cache=False),
-        hyperparameters={
-            "metric": "contextual_recall",
-            "collection": retriever.collection_name,
-            "embedding_model": DEFAULT_EMBED_MODEL,
-            "chunk_size": chunk_size,
-            "chunk_overlap": chunk_overlap,
-            "top_k": retriever.top_k,
-            "judge_model": judge_model,
-            "golden_set": str(DEFAULT_TEST_CSV),
-        },
+    metric = ContextualRecallMetric(
+        threshold=THRESHOLD,
+        model=build_judge(judge_model),
+        include_reason=True,
     )
-    return summarize_by_metric(result)
+    return run_single_metric(
+        "recall",
+        metric,
+        test_cases,
+        goldens,
+        threshold=THRESHOLD,
+        metadata={"collection": retriever.collection_name, "top_k": retriever.top_k, "judge_model": judge_model},
+    )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--collection", default=DEFAULT_COLLECTION)
-    parser.add_argument("--chunk-size", type=int, default=400)
-    parser.add_argument("--chunk-overlap", type=int, default=80)
-    parser.add_argument("--top-k", type=int, default=TOP_K)
-    parser.add_argument("--judge-model", default="qwen2.5:3b")
-    parser.add_argument("--limit", type=int, default=15)
+    parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K)
+    parser.add_argument("--judge-model", default="qwen2.5:7b")
+    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--per-domain", type=int, default=None)
+    parser.add_argument("--domain", default=None)
+    parser.add_argument("--split", choices=["train", "test"], default="test")
+    parser.add_argument("--no-rerank", action="store_true")
+    parser.add_argument("--fetch-k", type=int, default=5)
+    parser.add_argument("--source-filter", default=None)
     args = parser.parse_args()
-    retriever = ChromaNomicRetriever(collection_name=args.collection, top_k=args.top_k)
-    print_summary(
-        "recall",
-        run(
-            retriever,
-            judge_model=args.judge_model,
-            limit=args.limit,
-            chunk_size=args.chunk_size,
-            chunk_overlap=args.chunk_overlap,
-        ),
+    retriever = ChromaNomicRetriever(
+        collection_name=args.collection,
+        top_k=args.top_k,
+        rerank=not args.no_rerank,
+        fetch_k=args.fetch_k,
+        source_filter=args.source_filter,
     )
+    run(retriever, judge_model=args.judge_model, limit=args.limit, per_domain=args.per_domain, domain=args.domain, split=args.split)
 
 
 if __name__ == "__main__":
