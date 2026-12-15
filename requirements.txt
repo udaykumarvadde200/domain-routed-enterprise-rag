@@ -1,0 +1,12 @@
+chromadb==1.5.9
+deepeval==4.3.7
+fastapi==0.143.0
+httpx==0.28.1
+pandas==3.1.2
+pydantic==2.14.4
+pypdf==6.19.0
+python-dotenv==1.2.4
+python-multipart==0.0.32
+sentence-transformers==6.1.0
+streamlit==1.65.0
+uvicorn==0.54.0
