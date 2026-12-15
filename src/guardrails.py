@@ -165,7 +165,15 @@ def apply_output_guardrails(answer: str, contexts: list[str]) -> tuple[str, list
         phrase in sanitized.lower()
         for phrase in ("insufficient_context", "not found in the passages", "i apologize", "could you please provide")
     ):
-        if not re.search(r"\[Passage\s*\d+(?:\s*,\s*\d+)*\]", sanitized, flags=re.IGNORECASE):
+        matches = re.findall(r"\[Passage\s*(\d+(?:\s*,\s*\d+)*)\]", sanitized, flags=re.IGNORECASE)
+        if not matches:
             warnings.append("Response did not include explicit [Passage N] citations; verify against retrieved passages.")
+        else:
+            cited_nums = [int(n.strip()) for grp in matches for n in grp.split(",")]
+            invalid = sorted({n for n in cited_nums if n < 1 or n > len(contexts)})
+            if invalid:
+                warnings.append(
+                    f"Invalid passage citation(s) {invalid}: only {len(contexts)} passage(s) were retrieved."
+                )
 
     return sanitized, warnings

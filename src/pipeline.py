@@ -2,8 +2,11 @@
 
 from dataclasses import dataclass, field
 import json
+import logging
 import re
 import httpx
+
+logger = logging.getLogger(__name__)
 
 from evals.harness import (
     DEFAULT_COLLECTION,
@@ -62,7 +65,8 @@ def _check_completeness(checker_model: str, query: str, answer: str) -> tuple[bo
         is_complete = bool(data.get("complete", True))
         queries = [str(q).strip() for q in (data.get("follow_up_queries") or []) if str(q).strip()][:2]
         return is_complete, queries
-    except Exception:
+    except Exception as exc:
+        logger.warning("Completeness checker failed (%s); falling back to initial answer.", exc)
         return True, []
 
 

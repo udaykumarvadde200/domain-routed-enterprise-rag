@@ -113,6 +113,15 @@ class TestApiRbacAndGuardrails(unittest.TestCase):
             r_503 = self.client.post("/login", json={"email": "a@b.com", "role": "simple_user"})
             self.assertEqual(r_503.status_code, 503)
 
+    def test_citation_id_validation(self) -> None:
+        from src.guardrails import apply_output_guardrails
+
+        _, w_ok = apply_output_guardrails("Claim [Passage 1, 2].", ["doc1", "doc2"])
+        self.assertEqual(w_ok, [])
+
+        _, w_bad = apply_output_guardrails("Claim [Passage 99].", ["doc1", "doc2"])
+        self.assertTrue(any("Invalid passage citation(s) [99]" in w for w in w_bad))
+
 
 if __name__ == "__main__":
     unittest.main()
