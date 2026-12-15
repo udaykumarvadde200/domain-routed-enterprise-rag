@@ -10,6 +10,7 @@ from evals.harness import (
     DEFAULT_RERANK_MODEL,
     DEFAULT_TEST_CSV,
     DEFAULT_TOP_K,
+    EVAL_DIR,
     ChromaNomicRetriever,
     build_judge,
     load_goldens,
@@ -28,6 +29,7 @@ def run(
     domain: str | None = None,
     split: str = "test",
     out_name: str = "precision",
+    out_dir: str = str(EVAL_DIR),
 ) -> dict:
     goldens = load_goldens(DEFAULT_TEST_CSV, limit=limit, per_domain=per_domain, domain=domain, split=split)
     test_cases = [
@@ -50,6 +52,7 @@ def run(
         test_cases,
         goldens,
         threshold=THRESHOLD,
+        out_dir=out_dir,
         metadata={
             "collection": retriever.collection_name,
             "top_k": retriever.top_k,
@@ -78,6 +81,7 @@ def main() -> None:
     parser.add_argument("--source-filter", default=None)
     parser.add_argument("--hybrid", action="store_true")
     parser.add_argument("--out-name", default="precision")
+    parser.add_argument("--out-dir", default=str(EVAL_DIR))
     args = parser.parse_args()
     retriever = ChromaNomicRetriever(
         collection_name=args.collection,
@@ -96,6 +100,7 @@ def main() -> None:
         domain=args.domain,
         split=args.split,
         out_name=args.out_name,
+        out_dir=args.out_dir,
     )
 
 

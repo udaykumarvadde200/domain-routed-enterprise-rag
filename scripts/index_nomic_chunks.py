@@ -79,7 +79,169 @@ def ollama_embed(texts: list[str]) -> list[list[float]]:
         return resp.json()["embeddings"]
 
 
-def load_chunks(chunk_size: int, overlap: int, domain_filter: str | None = None) -> list[dict]:
+def _parse_json_table(raw_text: str) -> list[list[str]] | None:
+    """Parse a JSON-encoded 2D list (second JSON parse for FinQA table strings)."""
+    s = raw_text.strip()
+    if not (s.startswith("[[") and s.endswith("]]")):
+        return None
+    try:
+        rows = json.loads(s)
+    except Exception:
+        return None
+    if not isinstance(rows, list) or not rows or not all(isinstance(r, list) for r in rows):
+        return None
+    return [[str(c).replace("|", "/").replace("\n", " ").strip() for c in r] for r in rows]
+
+
+def _format_table_rows(rows: list[list[str]]) -> tuple[str, list[str], list[str]]:
+    """Format row 0 as header and each data row as `row label | col1: val1 | ...`."""
+    width = max(len(r) for r in rows)
+    if width == 0:
+        return "", [], []
+    padded = [r + [""] * (width - len(r)) for r in rows]
+    header = padded[0]
+    years = sorted({y for cell in header for y in re.findall(r"\b(19\d{2}|20[0-3]\d)\b", cell)})
+    col_names = [c for c in header[1:] if c]
+    header_line = ("Columns: " + " | ".join(col_names)) if col_names else ""
+    formatted_rows: list[str] = []
+    for r in padded[1:]:
+        label = r[0] or "(row)"
+        pairs = []
+        for col_idx in range(1, width):
+            col_h = header[col_idx]
+            val = r[col_idx]
+            pairs.append(f"{col_h}: {val}" if col_h else val)
+        formatted_rows.append(" | ".join([label, *pairs]))
+    return header_line, formatted_rows, years
+
+
+def _recursive_split_text(
+    text: str,
+    chunk_size: int = 1200,
+    overlap: int = 200,
+    separators: tuple[str, ...] = ("\n\n", "\n", ". ", "? ", "! ", "; ", ", ", " "),
+) -> list[str]:
+    """Split text recursively on natural boundaries with character overlap."""
+    text = re.sub(r"\r\n?", "\n", text).strip()
+    if not text:
+        return []
+    if len(text) <= chunk_size:
+        return [text]
+
+    sep = ""
+    for candidate in separators:
+        if candidate in text:
+            sep = candidate
+            break
+
+    parts = text.split(sep) if sep else list(text)
+    chunks: list[str] = []
+    cur = ""
+    for part in parts:
+        piece = (part + sep).strip() if sep.strip() else part
+        if not piece:
+            continue
+        if len(piece) > chunk_size and sep:
+            if cur:
+                chunks.append(cur.strip())
+                cur = ""
+            next_seps = separators[separators.index(sep) + 1 :]
+            chunks.extend(_recursive_split_text(piece, chunk_size, overlap, next_seps))
+            continue
+        candidate_str = f"{cur} {piece}".strip() if cur else piece
+        if len(candidate_str) <= chunk_size:
+            cur = candidate_str
+        else:
+            if cur:
+                chunks.append(cur.strip())
+                if overlap > 0:
+                    tail = cur[-overlap:].lstrip()
+                    cur = f"{tail} {piece}".strip() if len(tail) + len(piece) + 1 <= chunk_size else piece
+                else:
+                    cur = piece
+            else:
+                cur = piece
+    if cur:
+        chunks.append(cur.strip())
+    return chunks
+
+
+def _last_sentence(text: str) -> str:
+    """Return the last non-empty sentence/line (used as table title/units caption)."""
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    if len(cleaned) <= 350:
+        return cleaned
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", cleaned) if s.strip()]
+    return sents[-1] if sents else cleaned[-300:]
+
+
+def chunk_finqa_elements(
+    raw_docs: list[str],
+    chunk_size: int = 1200,
+    overlap: int = 200,
+) -> list[tuple[str, str, list[str]]]:
+    """Chunk FinQA document elements into (text, chunk_type, years) preserving tables, captions, and footnotes."""
+    parsed_tables = [_parse_json_table(el) for el in raw_docs]
+    consumed = [False] * len(raw_docs)
+    output: list[tuple[str, str, list[str]]] = []
+
+    for i, el in enumerate(raw_docs):
+        if consumed[i]:
+            continue
+        tbl = parsed_tables[i]
+        if tbl is not None:
+            caption = ""
+            if i > 0 and parsed_tables[i - 1] is None:
+                caption = _last_sentence(raw_docs[i - 1])
+                if len(raw_docs[i - 1].strip()) <= 350 and not consumed[i - 1]:
+                    # Remove standalone tiny caption chunk emitted on previous step if we absorbed it
+                    if output and output[-1][0] == raw_docs[i - 1].strip() and output[-1][1] == "text":
+                        output.pop()
+
+            header_line, formatted_rows, years = _format_table_rows(tbl)
+            prefix_lines = [p for p in (caption, header_line) if p]
+            prefix = "\n".join(prefix_lines)
+
+            # Split table only between rows, repeating caption + header on every chunk
+            table_chunks: list[str] = []
+            cur_rows: list[str] = []
+            cur_len = len(prefix)
+            for row_str in formatted_rows:
+                add_len = len(row_str) + (1 if (prefix or cur_rows) else 0)
+                if cur_rows and cur_len + add_len > chunk_size:
+                    table_chunks.append("\n".join([*prefix_lines, *cur_rows]))
+                    cur_rows = [row_str]
+                    cur_len = len(prefix) + (1 if prefix else 0) + len(row_str)
+                else:
+                    cur_rows.append(row_str)
+                    cur_len += add_len
+            if cur_rows or not table_chunks:
+                table_chunks.append("\n".join([*prefix_lines, *cur_rows]) if prefix_lines else "\n".join(cur_rows))
+
+            # Attach following footnote/text to the last table chunk if it fits within chunk_size
+            if i + 1 < len(raw_docs) and parsed_tables[i + 1] is None:
+                next_txt = re.sub(r"\s+", " ", raw_docs[i + 1]).strip()
+                if next_txt and len(table_chunks[-1]) + 1 + len(next_txt) <= chunk_size:
+                    table_chunks[-1] = f"{table_chunks[-1]}\n{next_txt}"
+                    consumed[i + 1] = True
+
+            for tc in table_chunks:
+                output.append((tc, "table", years))
+        else:
+            for txt_chunk in _recursive_split_text(el, chunk_size=chunk_size, overlap=overlap):
+                output.append((txt_chunk, "text", []))
+    return output
+
+
+def chunk_text_table_aware(text: str, chunk_size: int = 1200, overlap: int = 200) -> list[str]:
+    """Split a single text or JSON-encoded table string at sentence/table boundaries."""
+    tbl = _parse_json_table(text)
+    if tbl is not None:
+        return [ch for ch, _, _ in chunk_finqa_elements([text], chunk_size=chunk_size, overlap=overlap)]
+    return _recursive_split_text(text, chunk_size=chunk_size, overlap=overlap)
+
+
+def load_chunks(chunk_size: int, overlap: int, domain_filter: str | None = None, table_aware: bool = False) -> list[dict]:
     files = [
         SUBSETS_DIR / "ragbench_all_train.csv",
         SUBSETS_DIR / "ragbench_all_test.csv",
@@ -93,16 +255,24 @@ def load_chunks(chunk_size: int, overlap: int, domain_filter: str | None = None)
             df = df[df["domain"] == domain_filter]
         for _, row in df.iterrows():
             domain = str(row["domain"])
-            for raw in json.loads(row["documents"]):
-                cleaned = str(raw).strip()
-                if not cleaned:
-                    continue
-                doc_id = make_doc_id(cleaned)
+            row_id = str(row.get("id", ""))
+            raw_docs = [str(r).strip() for r in json.loads(row["documents"]) if str(r).strip()]
+            if table_aware:
+                doc_id = make_doc_id("\n".join(raw_docs))
                 key = (domain, doc_id)
                 if key in seen_docs:
                     continue
                 seen_docs.add(key)
-                for idx, ch in enumerate(chunk_text(cleaned, chunk_size, overlap)):
+                for idx, (ch, chunk_type, years) in enumerate(chunk_finqa_elements(raw_docs, chunk_size, overlap)):
+                    meta = {
+                        "doc_id": doc_id,
+                        "source": domain,
+                        "chunk_index": idx,
+                        "row_id": row_id,
+                        "chunk_type": chunk_type,
+                    }
+                    if years:
+                        meta["year"] = ",".join(years)
                     records.append(
                         {
                             "chroma_id": f"{domain}_{doc_id[:16]}_{idx}",
@@ -110,8 +280,26 @@ def load_chunks(chunk_size: int, overlap: int, domain_filter: str | None = None)
                             "source": domain,
                             "chunk_index": idx,
                             "text": ch,
+                            "metadata": meta,
                         }
                     )
+            else:
+                for cleaned in raw_docs:
+                    doc_id = make_doc_id(cleaned)
+                    key = (domain, doc_id)
+                    if key in seen_docs:
+                        continue
+                    seen_docs.add(key)
+                    for idx, ch in enumerate(chunk_text(cleaned, chunk_size, overlap)):
+                        records.append(
+                            {
+                                "chroma_id": f"{domain}_{doc_id[:16]}_{idx}",
+                                "doc_id": doc_id,
+                                "source": domain,
+                                "chunk_index": idx,
+                                "text": ch,
+                            }
+                        )
     return records
 
 
@@ -121,12 +309,13 @@ def main() -> None:
     parser.add_argument("--chunk-overlap", type=int, default=80)
     parser.add_argument("--domain", default=None, help="Optional domain filter (e.g., covidqa)")
     parser.add_argument("--collection", default=None, help="ChromaDB collection name")
+    parser.add_argument("--table-aware", action="store_true", help="Preserve tables and repeat headers")
     args = parser.parse_args()
 
     suffix = f"_{args.domain}" if args.domain else ""
     col_name = args.collection or f"exp_nomic_{args.chunk_size}_{args.chunk_overlap}{suffix}"
 
-    chunks = load_chunks(args.chunk_size, args.chunk_overlap, domain_filter=args.domain)
+    chunks = load_chunks(args.chunk_size, args.chunk_overlap, domain_filter=args.domain, table_aware=args.table_aware)
     print(f"Prepared {len(chunks)} chunks (chunk_size={args.chunk_size}, overlap={args.chunk_overlap}, domain={args.domain or 'all'}).")
 
     CHROMA_DIR.mkdir(parents=True, exist_ok=True)
@@ -156,11 +345,14 @@ def main() -> None:
             documents=[c["text"] for c in batch],
             embeddings=embeddings,
             metadatas=[
-                {
-                    "doc_id": c["doc_id"],
-                    "source": c["source"],
-                    "chunk_index": c["chunk_index"],
-                }
+                c.get(
+                    "metadata",
+                    {
+                        "doc_id": c["doc_id"],
+                        "source": c["source"],
+                        "chunk_index": c["chunk_index"],
+                    },
+                )
                 for c in batch
             ],
         )

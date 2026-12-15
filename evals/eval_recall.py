@@ -7,8 +7,10 @@ from dotenv import load_dotenv
 
 from evals.harness import (
     DEFAULT_COLLECTION,
+    DEFAULT_RERANK_MODEL,
     DEFAULT_TEST_CSV,
     DEFAULT_TOP_K,
+    EVAL_DIR,
     ChromaNomicRetriever,
     build_judge,
     load_goldens,
@@ -26,6 +28,7 @@ def run(
     per_domain: int | None = None,
     domain: str | None = None,
     split: str = "test",
+    out_dir: str = str(EVAL_DIR),
 ) -> dict:
     goldens = load_goldens(DEFAULT_TEST_CSV, limit=limit, per_domain=per_domain, domain=domain, split=split)
     test_cases = [
@@ -48,7 +51,17 @@ def run(
         test_cases,
         goldens,
         threshold=THRESHOLD,
-        metadata={"collection": retriever.collection_name, "top_k": retriever.top_k, "judge_model": judge_model},
+        out_dir=out_dir,
+        metadata={
+            "collection": retriever.collection_name,
+            "top_k": retriever.top_k,
+            "rerank": retriever.rerank,
+            "rerank_model": retriever.rerank_model if retriever.rerank else None,
+            "fetch_k": retriever.fetch_k,
+            "source_filter": retriever.source_filter,
+            "hybrid": retriever.hybrid,
+            "judge_model": judge_model,
+        },
     )
 
 
@@ -62,17 +75,22 @@ def main() -> None:
     parser.add_argument("--domain", default=None)
     parser.add_argument("--split", choices=["train", "test"], default="test")
     parser.add_argument("--no-rerank", action="store_true")
+    parser.add_argument("--rerank-model", default=DEFAULT_RERANK_MODEL)
     parser.add_argument("--fetch-k", type=int, default=5)
     parser.add_argument("--source-filter", default=None)
+    parser.add_argument("--hybrid", action="store_true")
+    parser.add_argument("--out-dir", default=str(EVAL_DIR))
     args = parser.parse_args()
     retriever = ChromaNomicRetriever(
         collection_name=args.collection,
         top_k=args.top_k,
         rerank=not args.no_rerank,
+        rerank_model=args.rerank_model,
         fetch_k=args.fetch_k,
         source_filter=args.source_filter,
+        hybrid=args.hybrid,
     )
-    run(retriever, judge_model=args.judge_model, limit=args.limit, per_domain=args.per_domain, domain=args.domain, split=args.split)
+    run(retriever, judge_model=args.judge_model, limit=args.limit, per_domain=args.per_domain, domain=args.domain, split=args.split, out_dir=args.out_dir)
 
 
 if __name__ == "__main__":

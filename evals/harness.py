@@ -42,7 +42,25 @@ SYSTEM_PROMPT = (
     "4. Match every number, percentage, or statistic to its exact entity (country, group, metric, year).\n"
     "5. If only some parts are supported, answer those and state clearly what is missing. "
     "Abstain ONLY if no part of the question is supported.\n"
-    "6. Cite the exact passage ID (e.g., [Passage 1]) for every factual claim and keep claims concise."
+    "6. Keep your output short, precise, and accurate, and cite the exact passage ID (e.g., [Passage 1]) for every factual claim."
+)
+
+FINQA_SYSTEM_PROMPT = (
+    "You answer financial questions using ONLY the passages provided.\n\n"
+    "Rules:\n"
+    "1. Use no outside knowledge or assumptions. Every fact and input number must appear in the passages.\n"
+    "2. Before using a number, check its company, metric, year and unit. In tables, match the row label and column header.\n"
+    "3. You may calculate (sum, difference, ratio, average, percent change) only from numbers in the passages. "
+    "Show the formula with the values. Do not calculate if any input is missing.\n"
+    "4. Do not explain causes, trends or significance unless the question asks and a passage states it.\n"
+    "5. Answer every part of the question and nothing beyond it. Keep your output short, precise, and accurate.\n"
+    '6. If a part cannot be answered, write "Not found in the passages: <missing item>". '
+    "Never estimate. Do not treat a blank or dash as zero unless a passage says so.\n"
+    "7. Cite the passage ID after each fact and input value, e.g. [Passage 1]. Cite only passages you actually used.\n\n"
+    "Format:\n"
+    "Answer: <direct answer with unit>\n"
+    "Evidence: <values used, each with its citation>\n"
+    "Calculation: <formula and result, only if needed>"
 )
 
 
@@ -113,6 +131,7 @@ class ChromaNomicRetriever:
         self._bm25_tfs: list[Counter] = []
         self._bm25_idf: dict[str, float] = {}
         self._bm25_avgdl: float = 1.0
+        self.last_top_score: float | None = None
         if self.hybrid:
             self._init_bm25()
 
@@ -198,6 +217,7 @@ class ChromaNomicRetriever:
             docs = [k[0] for k, _ in fused]
             doc_ids = [k[1] for k, _ in fused]
 
+        self.last_top_score = None
         if self._cross_encoder is not None and docs:
             pairs = [(query, d) for d in docs]
             scores_ce = self._cross_encoder.predict(pairs)
@@ -206,6 +226,8 @@ class ChromaNomicRetriever:
                 key=lambda x: float(x[0]),
                 reverse=True,
             )[: self.top_k]
+            if ranked:
+                self.last_top_score = float(ranked[0][0])
             docs = [d for _, d, _ in ranked]
             doc_ids = [did for _, _, did in ranked]
 
@@ -234,19 +256,20 @@ def generate_answer(
     system_prompt: str = SYSTEM_PROMPT,
 ) -> str:
     joined = "\n\n---\n\n".join(f"[Passage {i+1}]\n{c}" for i, c in enumerate(contexts))
-    with httpx.Client(timeout=180.0) as client:
-        resp = client.post(
-            f"{OLLAMA_BASE_URL}/api/chat",
-            json={
-                "model": model,
-                "stream": False,
-                "options": {"num_ctx": 8192, "temperature": 0},
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": f"Context:\n{joined}\n\nQuestion: {query}"},
-                ],
-            },
-        )
+    num_ctx = 4096 if any(tag in model.lower() for tag in ("9b", "12b", "14b")) else 8192
+    payload: dict = {
+        "model": model,
+        "stream": False,
+        "options": {"num_ctx": num_ctx, "temperature": 0},
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"Context:\n{joined}\n\nQuestion: {query}"},
+        ],
+    }
+    if "qwen3" in model.lower():
+        payload["think"] = False
+    with httpx.Client(timeout=360.0) as client:
+        resp = client.post(f"{OLLAMA_BASE_URL}/api/chat", json=payload)
         resp.raise_for_status()
         return resp.json()["message"]["content"].strip()
 
@@ -271,6 +294,7 @@ def run_single_metric(
     threshold: float = 0.7,
     metadata: dict | None = None,
     override_fn=None,
+    out_dir: str | pathlib.Path = EVAL_DIR,
 ) -> dict:
     """Measure one DeepEval metric row-by-row (no background thread deadlocks) and save JSON."""
     rows: list[dict] = []
@@ -334,8 +358,9 @@ def run_single_metric(
         "rows": rows,
     }
 
-    EVAL_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = EVAL_DIR / f"{metric_key}.json"
+    target_dir = pathlib.Path(out_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_path = target_dir / f"{metric_key}.json"
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(
         f"-> {metric_key}: avg_score={summary['avg_score']} | pass_rate={summary['pass_rate']} "
