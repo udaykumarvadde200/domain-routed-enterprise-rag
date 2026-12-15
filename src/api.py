@@ -3,6 +3,7 @@
 from collections import defaultdict, deque
 import io
 import time
+from typing import Literal
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field
@@ -31,6 +32,7 @@ from src.supabase_store import query_user_chunks, supabase_db_configured, upsert
 
 COVIDQA_COLLECTION = "exp_nomic_sent_600_120"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
+AllowedGenModel = Literal["qwen2.5:7b", "qwen3.5:9b", "gemma3:12b"]
 _PIPELINE_CACHE: dict[tuple[str, bool], EnterpriseRAGPipeline] = {}
 _RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
 
@@ -74,7 +76,7 @@ class LoginRequest(BaseModel):
 class AskRequest(BaseModel):
     query: str = Field(..., min_length=1)
     domain: DomainName | None = None
-    gen_model: str = "qwen2.5:7b"
+    gen_model: AllowedGenModel = "qwen2.5:7b"
     enable_retry: bool = False
 
 
@@ -129,9 +131,17 @@ async def upload_document(
     user: AuthUser = Depends(require_upload_access),
 ) -> dict:
     _enforce_rate_limit(f"upload:{user.user_id}", max_calls=15, window_s=60)
-    raw_bytes = await file.read()
-    if len(raw_bytes) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413, detail=f"File too large ({len(raw_bytes)} bytes). Max allowed is 10 MB.")
+    chunks_buf: list[bytes] = []
+    total_bytes = 0
+    while True:
+        piece = await file.read(65536)
+        if not piece:
+            break
+        total_bytes += len(piece)
+        if total_bytes > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="File too large. Max allowed is 10 MB.")
+        chunks_buf.append(piece)
+    raw_bytes = b"".join(chunks_buf)
     text = _extract_upload_text(file.filename or "upload.txt", raw_bytes).strip()
     if not text:
         raise HTTPException(status_code=400, detail="Could not extract any text from the uploaded file.")

@@ -96,6 +96,23 @@ class TestApiRbacAndGuardrails(unittest.TestCase):
         r_400 = self.client.post("/upload", files={"file": ("evil.txt", injected, "text/plain")})
         self.assertEqual(r_400.status_code, 400)
 
+    def test_disallowed_model_and_empty_retrieval_abstention(self) -> None:
+        from src.auth import get_current_user
+        from src.guardrails import check_retrieval_confidence
+
+        app.dependency_overrides[get_current_user] = lambda: _fake_user("healthcare_analyst")
+        r_422 = self.client.post("/ask", json={"query": "what is SARS?", "domain": "covidqa", "gen_model": "evil-model:99b"})
+        self.assertEqual(r_422.status_code, 422)
+
+        empty_guard = check_retrieval_confidence(None, "covidqa")
+        self.assertFalse(empty_guard.allowed)
+        self.assertEqual(empty_guard.rule, "low_retrieval_confidence")
+
+    def test_dev_auth_disabled_by_default_without_supabase(self) -> None:
+        with patch("src.auth.supabase_auth_configured", return_value=False), patch("src.auth.dev_auth_enabled", return_value=False):
+            r_503 = self.client.post("/login", json={"email": "a@b.com", "role": "simple_user"})
+            self.assertEqual(r_503.status_code, 503)
+
 
 if __name__ == "__main__":
     unittest.main()

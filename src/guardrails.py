@@ -119,8 +119,14 @@ def check_retrieval_confidence(
     active_domain: str,
     threshold: float = RERANK_CONFIDENCE_THRESHOLD,
 ) -> GuardrailResult:
-    """Tier 2 semantic guardrail: block/abstain when Cross-Encoder relevance is below threshold."""
-    if top_score is not None and top_score < threshold:
+    """Tier 2 semantic guardrail: block/abstain on empty retrieval or low Cross-Encoder score."""
+    if top_score is None:
+        return GuardrailResult(
+            allowed=False,
+            rule="low_retrieval_confidence",
+            reason=f"Blocked by Tier 2 semantic guardrail: no evidence retrieved for '{active_domain}'.",
+        )
+    if top_score < threshold:
         return GuardrailResult(
             allowed=False,
             rule="low_retrieval_confidence",
@@ -159,7 +165,7 @@ def apply_output_guardrails(answer: str, contexts: list[str]) -> tuple[str, list
         phrase in sanitized.lower()
         for phrase in ("insufficient_context", "not found in the passages", "i apologize", "could you please provide")
     ):
-        if not re.search(r"\[Passage\s*\d+\]", sanitized, flags=re.IGNORECASE):
+        if not re.search(r"\[Passage\s*\d+(?:\s*,\s*\d+)*\]", sanitized, flags=re.IGNORECASE):
             warnings.append("Response did not include explicit [Passage N] citations; verify against retrieved passages.")
 
     return sanitized, warnings

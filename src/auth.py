@@ -60,6 +60,14 @@ def supabase_auth_configured() -> bool:
     return bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_ANON_KEY"))
 
 
+def dev_auth_enabled() -> bool:
+    return os.getenv("ALLOW_DEV_AUTH", "false").lower() == "true"
+
+
+def strict_roles_enabled() -> bool:
+    return os.getenv("STRICT_SUPABASE_ROLES", "true").lower() == "true"
+
+
 def _sign_dev_token(payload: dict) -> str:
     raw = json.dumps(payload, separators=(",", ":")).encode("utf-8")
     b64 = base64.urlsafe_b64encode(raw).decode("ascii")
@@ -118,7 +126,8 @@ def login_user(email: str, password: str, role_hint: RoleName = "simple_user") -
             )
         data = resp.json()
         supa_user = data.get("user") or {}
-        meta_role = (supa_user.get("app_metadata") or {}).get("role") or role_hint
+        fallback_role = "simple_user" if strict_roles_enabled() else role_hint
+        meta_role = (supa_user.get("app_metadata") or {}).get("role") or fallback_role
         return _build_auth_user(
             user_id=str(supa_user.get("id", email)),
             email=str(supa_user.get("email", email)),
@@ -127,7 +136,13 @@ def login_user(email: str, password: str, role_hint: RoleName = "simple_user") -
             provider="supabase",
         )
 
-    # Local dev fallback before Supabase keys are added to .env
+    if not dev_auth_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Supabase Auth is not configured and ALLOW_DEV_AUTH is disabled.",
+        )
+
+    # Local dev fallback (explicitly opted in via ALLOW_DEV_AUTH=true)
     user_id = f"dev_{hashlib.sha256(email.strip().lower().encode()).hexdigest()[:12]}"
     token = _sign_dev_token(
         {
@@ -171,8 +186,7 @@ def get_current_user(
                 detail="Invalid or expired Supabase access token.",
             )
         supa_user = resp.json()
-        strict_roles = os.getenv("STRICT_SUPABASE_ROLES", "false").lower() == "true"
-        fallback_role = "simple_user" if strict_roles else (x_user_role if x_user_role in ROLE_CONFIG else "simple_user")
+        fallback_role = "simple_user" if strict_roles_enabled() else (x_user_role if x_user_role in ROLE_CONFIG else "simple_user")
         meta_role = (supa_user.get("app_metadata") or {}).get("role") or fallback_role
         return _build_auth_user(
             user_id=str(supa_user.get("id", "")),
@@ -180,6 +194,12 @@ def get_current_user(
             role=str(meta_role),
             token=token,
             provider="supabase",
+        )
+
+    if not dev_auth_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Supabase Auth is required (ALLOW_DEV_AUTH is disabled).",
         )
 
     dev_payload = _verify_dev_token(token)

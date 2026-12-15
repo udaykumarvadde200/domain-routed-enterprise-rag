@@ -17,10 +17,10 @@ import pandas as pd
 from deepeval.models import OllamaModel
 from deepeval.test_case import LLMTestCase
 
-ROOT = pathlib.Path(r"c:\Users\uday2\Downloads\enterprise-rag")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_TRAIN_CSV = ROOT / "data" / "subsets" / "ragbench_all_train.csv"
 DEFAULT_TEST_CSV = ROOT / "data" / "subsets" / "ragbench_all_test.csv"
-CHROMA_DIR = ROOT / "chroma_db"
+CHROMA_DIR = pathlib.Path(os.getenv("CHROMA_DIR", str(ROOT / "chroma_db")))
 EVAL_DIR = ROOT / "evaluation"
 
 DEFAULT_COLLECTION = "exp_nomic_sent_600_120"
@@ -29,7 +29,7 @@ DEFAULT_RERANK = True
 DEFAULT_RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 DEFAULT_TOP_K = 5
 DEFAULT_FETCH_K = 15
-OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
 SYSTEM_PROMPT = (
     "You are a strictly grounded assistant. Answer the user's question using ONLY the facts "

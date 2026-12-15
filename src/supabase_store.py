@@ -1,5 +1,6 @@
-"""Separate knowledge store for user-uploaded documents (Supabase pgvector + local fallback)."""
+"""Separate knowledge store for user-uploaded documents (Supabase pgvector + RLS, with local fallback)."""
 
+import hashlib
 import os
 import chromadb
 from dotenv import load_dotenv
@@ -12,22 +13,39 @@ load_dotenv()
 
 SUPABASE_SCHEMA_SQL = """
 -- Run once in Supabase SQL Editor for simple_rag (768-dim nomic-embed-text)
-create extension if not exists vector;
+create extension if not exists vector with schema extensions;
 
-create table if not exists user_documents (
+create table if not exists public.user_documents (
   id bigserial primary key,
   user_id text not null,
   filename text not null,
   chunk_index int not null,
   content text not null,
-  embedding vector(768) not null,
-  created_at timestamptz default now()
+  embedding extensions.vector(768) not null,
+  created_at timestamptz not null default now()
 );
 
-create index if not exists idx_user_documents_user_id on user_documents(user_id);
+create index if not exists idx_user_documents_user_id on public.user_documents(user_id);
 
-create or replace function match_user_documents (
-  query_embedding vector(768),
+alter table public.user_documents enable row level security;
+
+drop policy if exists "user_documents_select_own" on public.user_documents;
+create policy "user_documents_select_own" on public.user_documents
+  for select to authenticated
+  using ((select auth.uid())::text = user_id);
+
+drop policy if exists "user_documents_insert_own" on public.user_documents;
+create policy "user_documents_insert_own" on public.user_documents
+  for insert to authenticated
+  with check ((select auth.uid())::text = user_id);
+
+drop policy if exists "user_documents_delete_own" on public.user_documents;
+create policy "user_documents_delete_own" on public.user_documents
+  for delete to authenticated
+  using ((select auth.uid())::text = user_id);
+
+create or replace function public.match_user_documents (
+  query_embedding extensions.vector(768),
   p_user_id text,
   match_count int default 5
 )
@@ -38,7 +56,10 @@ returns table (
   content text,
   similarity float
 )
-language sql stable
+language sql
+stable
+security invoker
+set search_path = public, extensions
 as $$
   select
     ud.id,
@@ -46,8 +67,9 @@ as $$
     ud.chunk_index,
     ud.content,
     1 - (ud.embedding <=> query_embedding) as similarity
-  from user_documents ud
+  from public.user_documents ud
   where ud.user_id = p_user_id
+    and (select auth.uid())::text = p_user_id
   order by ud.embedding <=> query_embedding
   limit match_count;
 $$;
@@ -57,15 +79,16 @@ LOCAL_UPLOAD_COLLECTION = "user_uploads"
 
 
 def supabase_db_configured() -> bool:
-    return bool(os.getenv("SUPABASE_URL") and (os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_ANON_KEY")))
+    return bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_ANON_KEY"))
 
 
 def _supa_headers(user_token: str | None = None) -> dict[str, str]:
-    api_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.environ["SUPABASE_ANON_KEY"]
-    bearer = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or user_token or api_key
+    api_key = os.environ["SUPABASE_ANON_KEY"]
+    if not user_token:
+        raise ValueError("User JWT is required for tenant-scoped Supabase requests.")
     return {
         "apikey": api_key,
-        "Authorization": f"Bearer {bearer}",
+        "Authorization": f"Bearer {user_token}",
         "Content-Type": "application/json",
     }
 
@@ -119,7 +142,8 @@ def upsert_user_chunks(
         if reset:
             collection.delete(where={"user_id": user_id})
 
-    ids = [f"{user_id}_{abs(hash(filename)) % 100000}_{i}" for i in range(len(chunks))]
+    file_hash = hashlib.sha256(filename.encode("utf-8")).hexdigest()[:12]
+    ids = [f"{user_id}_{file_hash}_{i}" for i in range(len(chunks))]
     collection.add(
         ids=ids,
         documents=chunks,
