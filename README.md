@@ -74,7 +74,10 @@ Full audit report: [`evaluation/covidqa_final/README.md`](evaluation/covidqa_fin
 
 ## Run Locally
 
-### 1. Environment Variables
+### 1. Install Dependencies & Environment Variables
+```powershell
+pip install -r requirements.txt
+```
 Copy `.env.example` to `.env` and set:
 ```env
 SUPABASE_URL=https://<your-project>.supabase.co
@@ -90,7 +93,7 @@ streamlit run src/app.py
 
 ### 3. Run Tests & Evaluations
 ```powershell
-python tests/test_api_rbac.py
+python -m unittest discover -s tests -v
 python -m evals.eval_recall --collection exp_nomic_sent_600_120 --domain covidqa --source-filter covidqa --fetch-k 15 --top-k 5 --judge-model qwen2.5:14b --out-dir evaluation/covidqa_final
 ```
 
