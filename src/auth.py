@@ -40,7 +40,7 @@ ROLE_CONFIG: dict[str, dict] = {
     },
 }
 
-_DEV_SECRET = os.getenv("RAG_AUTH_SECRET", "local-dev-secret-change-in-prod").encode("utf-8")
+_DEV_SECRET = (os.getenv("RAG_AUTH_SECRET") or "").encode("utf-8") or os.urandom(32)
 _security = HTTPBearer(auto_error=False)
 
 
@@ -152,7 +152,12 @@ def get_current_user(
         )
     token = credentials.credentials
 
-    if supabase_auth_configured() and not token.startswith("dev."):
+    if supabase_auth_configured():
+        if token.startswith("dev."):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Dev tokens are disabled when Supabase Auth is configured.",
+            )
         url = os.environ["SUPABASE_URL"].rstrip("/")
         anon_key = os.environ["SUPABASE_ANON_KEY"]
         resp = httpx.get(
@@ -166,7 +171,8 @@ def get_current_user(
                 detail="Invalid or expired Supabase access token.",
             )
         supa_user = resp.json()
-        fallback_role = x_user_role if x_user_role in ROLE_CONFIG else "simple_user"
+        strict_roles = os.getenv("STRICT_SUPABASE_ROLES", "false").lower() == "true"
+        fallback_role = "simple_user" if strict_roles else (x_user_role if x_user_role in ROLE_CONFIG else "simple_user")
         meta_role = (supa_user.get("app_metadata") or {}).get("role") or fallback_role
         return _build_auth_user(
             user_id=str(supa_user.get("id", "")),

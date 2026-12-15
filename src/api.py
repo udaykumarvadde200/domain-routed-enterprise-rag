@@ -1,9 +1,10 @@
 """FastAPI backend with Supabase Auth Dependency Injection and separate Simple RAG / CovidQA stores."""
 
+from collections import defaultdict, deque
 import io
 import time
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
 
@@ -19,12 +20,29 @@ from src.auth import (
     require_upload_access,
     supabase_auth_configured,
 )
-from src.guardrails import apply_output_guardrails, check_input_guardrails, check_retrieval_confidence
+from src.guardrails import (
+    apply_output_guardrails,
+    check_document_safety,
+    check_input_guardrails,
+    check_retrieval_confidence,
+)
 from src.pipeline import EnterpriseRAGPipeline
 from src.supabase_store import query_user_chunks, supabase_db_configured, upsert_user_chunks
 
 COVIDQA_COLLECTION = "exp_nomic_sent_600_120"
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 _PIPELINE_CACHE: dict[tuple[str, bool], EnterpriseRAGPipeline] = {}
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _enforce_rate_limit(bucket_key: str, max_calls: int = 30, window_s: int = 60) -> None:
+    now = time.monotonic()
+    q = _RATE_BUCKETS[bucket_key]
+    while q and now - q[0] > window_s:
+        q.popleft()
+    if len(q) >= max_calls:
+        raise HTTPException(status_code=429, detail="Rate limit exceeded. Please wait a minute and retry.")
+    q.append(now)
 
 
 def get_covidqa_pipeline(gen_model: str, enable_retry: bool) -> EnterpriseRAGPipeline:
@@ -105,14 +123,22 @@ def _extract_upload_text(filename: str, raw_bytes: bytes) -> str:
 
 @app.post("/upload")
 async def upload_document(
+    request: Request,
     file: UploadFile = File(...),
     reset: bool = Form(True),
     user: AuthUser = Depends(require_upload_access),
 ) -> dict:
+    _enforce_rate_limit(f"upload:{user.user_id}", max_calls=15, window_s=60)
     raw_bytes = await file.read()
+    if len(raw_bytes) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail=f"File too large ({len(raw_bytes)} bytes). Max allowed is 10 MB.")
     text = _extract_upload_text(file.filename or "upload.txt", raw_bytes).strip()
     if not text:
         raise HTTPException(status_code=400, detail="Could not extract any text from the uploaded file.")
+
+    doc_guard = check_document_safety(text)
+    if not doc_guard.allowed:
+        raise HTTPException(status_code=400, detail=doc_guard.reason)
 
     chunks = chunk_text(text, chunk_size=600, overlap=120)
     if not chunks:
@@ -132,6 +158,7 @@ def ask(
     req: AskRequest,
     user: AuthUser = Depends(get_current_user),
 ) -> AskResponse:
+    _enforce_rate_limit(f"ask:{user.user_id}", max_calls=30, window_s=60)
     target_domain = req.domain or user.default_domain
     if target_domain not in user.allowed_domains:
         raise HTTPException(

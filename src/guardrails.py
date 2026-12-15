@@ -132,6 +132,19 @@ def check_retrieval_confidence(
     return GuardrailResult(allowed=True)
 
 
+def check_document_safety(text: str) -> GuardrailResult:
+    """Detect prompt-injection payloads hidden inside user-uploaded documents."""
+    low = text.lower()
+    for pat in INJECTION_PATTERNS:
+        if re.search(pat, low):
+            return GuardrailResult(
+                allowed=False,
+                rule="document_prompt_injection",
+                reason="Upload rejected by security guardrail: instruction-override pattern detected in document.",
+            )
+    return GuardrailResult(allowed=True)
+
+
 def apply_output_guardrails(answer: str, contexts: list[str]) -> tuple[str, list[str]]:
     warnings: list[str] = []
     sanitized = answer
